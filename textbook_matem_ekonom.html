@@ -1,0 +1,3960 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Математика в экономике — Электронный учебник</title>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f3;
+      --sidebar-bg: #1e2a3a;
+      --sidebar-text: #c8d8e8;
+      --sidebar-hover: #2e4060;
+      --sidebar-active: #3a5a8a;
+      --accent: #c0392b;
+      --text: #2c3e50;
+      --muted: #7f8c8d;
+      --border: #ddd;
+      --formula-bg: #f0f4f8;
+      --example-bg: #fff8e1;
+      --sidebar-w: 300px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PT Serif', Georgia, serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    #sidebar {
+      width: var(--sidebar-w); background: var(--sidebar-bg); color: var(--sidebar-text);
+      position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 100;
+      display: flex; flex-direction: column; transition: transform 0.3s;
+    }
+    #sidebar-header { padding: 20px 16px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); background: #141f2d; }
+    #sidebar-header h2 { font-family: 'PT Sans', sans-serif; font-size: 15px; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 4px; }
+    #sidebar-header p { font-size: 12px; color: #7a9ab5; font-family: 'PT Sans', sans-serif; }
+    #search-box { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    #search-input { width: 100%; padding: 8px 12px; border-radius: 6px; border: none; background: rgba(255,255,255,0.1); color: #fff; font-size: 13px; font-family: 'PT Sans', sans-serif; outline: none; }
+    #search-input::placeholder { color: #7a9ab5; }
+    #search-input:focus { background: rgba(255,255,255,0.15); }
+    nav ul { list-style: none; padding: 8px 0; }
+    nav .nav-link { display: block; padding: 9px 16px; color: var(--sidebar-text); text-decoration: none; font-size: 13.5px; font-family: 'PT Sans', sans-serif; line-height: 1.4; transition: background 0.15s; cursor: pointer; }
+    nav .nav-link:hover { background: var(--sidebar-hover); color: #fff; }
+    nav .nav-link.active { background: var(--sidebar-active); color: #fff; font-weight: 700; }
+    nav .nav-sub { padding-left: 0; border-left: 3px solid rgba(255,255,255,0.1); margin-left: 16px; }
+    nav .nav-sub li .nav-link { padding: 6px 12px; font-size: 12.5px; color: #8ab0cc; }
+    nav .nav-sub li .nav-link:hover { color: #fff; background: var(--sidebar-hover); }
+    nav li.has-sub > .nav-link::after { content: ' ›'; float: right; transition: transform 0.2s; }
+    nav li.has-sub.open > .nav-link::after { transform: rotate(90deg); }
+    nav li.has-sub .nav-sub { display: none; }
+    nav li.has-sub.open .nav-sub { display: block; }
+    #toolbar { position: fixed; top: 0; left: var(--sidebar-w); right: 0; height: 48px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; z-index: 50; gap: 12px; }
+    #toolbar .breadcrumb { flex: 1; font-size: 13px; color: var(--muted); font-family: 'PT Sans', sans-serif; }
+    .tool-btn { background: none; border: 1px solid var(--border); border-radius: 4px; padding: 5px 10px; font-size: 13px; cursor: pointer; color: var(--text); font-family: 'PT Sans', sans-serif; transition: background 0.15s; }
+    .tool-btn:hover { background: var(--formula-bg); }
+    #main { margin-left: var(--sidebar-w); margin-top: 48px; flex: 1; padding: 40px 60px; max-width: 960px; min-height: calc(100vh - 48px); }
+    .section-content { display: none; }
+    .section-content.active { display: block; }
+    #main p { margin: 0.7em 0; line-height: 1.75; text-align: justify; }
+    #main h1 { font-family: 'PT Sans', sans-serif; color: #1a2a40; font-size: 1.6em; border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin: 1.4em 0 0.5em; }
+    #main h2 { font-family: 'PT Sans', sans-serif; color: var(--accent); font-size: 1.3em; margin: 1.4em 0 0.5em; }
+    #main h3 { font-family: 'PT Sans', sans-serif; font-size: 1.1em; margin: 1.2em 0 0.4em; }
+    #main img { max-width: 100%; height: auto; vertical-align: middle; margin: 2px 4px; }
+    #main table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.9em; font-family: 'PT Sans', sans-serif; }
+    #main table td, #main table th { border: 1px solid #b0bec5; padding: 7px 10px; vertical-align: top; }
+    #main table th { background: #e8edf2; font-weight: bold; }
+    #main ol, #main ul { margin: 0.5em 0 0.5em 1.5em; line-height: 1.7; }
+    .cover-page { min-height: 70vh; display: flex; flex-direction: column; justify-content: space-between; padding: 40px; background: linear-gradient(135deg, #f5f0e8 0%, #e8edf5 100%); border-radius: 8px; border: 1px solid #d0d8e8; }
+    .cover-ministry { font-size: 0.85em; text-align: center; color: var(--muted); line-height: 1.5; }
+    .cover-university { font-size: 1em; text-align: center; font-weight: bold; margin-top: 8px; }
+    .cover-main { text-align: center; padding: 60px 0; }
+    .cover-label { font-size: 1.2em; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+    .cover-subtitle { font-size: 1em; color: var(--muted); margin: 8px 0; }
+    .cover-title { font-size: 2.2em; font-family: 'PT Serif', serif; color: #1a2a40; margin-top: 12px; line-height: 1.2; }
+    .cover-bottom { text-align: center; font-size: 0.9em; line-height: 1.6; }
+    .cover-city { font-weight: bold; margin-bottom: 12px; }
+    .cover-author { font-style: italic; color: var(--muted); margin-bottom: 16px; }
+    .cover-desc { max-width: 600px; margin: 0 auto; color: #4a5a6a; font-size: 0.9em; }
+    #search-results { position: fixed; top: 48px; left: var(--sidebar-w); right: 0; background: #fff; border-bottom: 2px solid var(--accent); padding: 12px 60px; z-index: 40; display: none; max-height: 300px; overflow-y: auto; }
+    #search-results.visible { display: block; }
+    .search-result-item { padding: 8px 0; border-bottom: 1px solid var(--border); cursor: pointer; font-family: 'PT Sans', sans-serif; font-size: 13px; }
+    .search-result-item:hover { color: var(--accent); }
+    .search-result-item .result-section { font-size: 11px; color: var(--muted); }
+    mark { background: #fff176; padding: 0 2px; }
+    body.dark { --bg: #1a1a2e; --text: #e0e0e0; --border: #444; --formula-bg: #1e2a3a; --example-bg: #2a2010; }
+    body.dark #toolbar { background: #1e1e30; border-color: #444; }
+    body.dark .cover-page { background: linear-gradient(135deg, #1a2030 0%, #101828 100%); border-color: #334; }
+    body.sepia { --bg: #f4e8d0; --text: #3c2a0a; --border: #c8a870; --formula-bg: #ede0c0; --example-bg: #f0e4c0; }
+    @media print { #sidebar, #toolbar { display: none !important; } #main { margin: 0; padding: 20px; max-width: none; } .section-content { display: block !important; } }
+    @media (max-width: 768px) { :root { --sidebar-w: 0px; } #sidebar { transform: translateX(-300px); } #sidebar.open { transform: translateX(0); width: 300px; } #main { margin-left: 0; padding: 20px; } #toolbar { left: 0; } }
+  </style>
+</head>
+<body>
+  <aside id="sidebar">
+    <div id="sidebar-header">
+      <h2>Математика в экономике</h2>
+      <p>Электронный учебник · КИЭУ · 2026</p>
+    </div>
+    <div id="search-box">
+      <input type="text" id="search-input" placeholder="🔍 Поиск по учебнику..." autocomplete="off">
+    </div>
+    <nav><ul>
+<li class="nav-item">
+  <a href="#" class="nav-link" data-section="cover">Титульная страница</a>
+</li>
+<li class="nav-item">
+  <a href="#" class="nav-link" data-section="intro">Введение</a>
+</li>
+<li class="nav-item has-sub">
+  <a href="#" class="nav-link" data-section="s1">1. Линейная алгебра</a>
+  <ul class="nav-sub">
+    <li><a href="#" class="nav-link sub-link" data-section="s1">1.1 Матрицы. Определитель.</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s1">1.2 Алгебра матриц</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s1">1.3 Линейные уравнения</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s1">1.4 Модель Леонтьева</a></li>
+  </ul>
+</li>
+<li class="nav-item has-sub">
+  <a href="#" class="nav-link" data-section="s2">2. Аналитическая геометрия</a>
+  <ul class="nav-sub">
+    <li><a href="#" class="nav-link sub-link" data-section="s2">2.1 Векторы</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s2">2.2 Прямая и плоскость</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s2">2.3 Экономические приложения</a></li>
+  </ul>
+</li>
+<li class="nav-item has-sub">
+  <a href="#" class="nav-link" data-section="s3">3. Функции одной переменной</a>
+  <ul class="nav-sub">
+    <li><a href="#" class="nav-link sub-link" data-section="s3">3.1 Предел. Сложные проценты</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s3">3.2 Производная</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s3">3.3 Применение в экономике</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s3">3.4 Интегрирование</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s3">3.5 Приложения</a></li>
+  </ul>
+</li>
+<li class="nav-item has-sub">
+  <a href="#" class="nav-link" data-section="s4">4. Функции нескольких переменных</a>
+  <ul class="nav-sub">
+    <li><a href="#" class="nav-link sub-link" data-section="s4">4.1 Основные понятия</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s4">4.2 Экономическая теория</a></li>
+  </ul>
+</li>
+<li class="nav-item has-sub">
+  <a href="#" class="nav-link" data-section="s5">5. Теория вероятностей</a>
+  <ul class="nav-sub">
+    <li><a href="#" class="nav-link sub-link" data-section="s5">5.1 Основные понятия</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s5">5.2 Случайные величины</a></li>
+    <li><a href="#" class="nav-link sub-link" data-section="s5">5.3 Основные распределения</a></li>
+  </ul>
+</li>
+<li class="nav-item">
+  <a href="#" class="nav-link" data-section="answers">Ответы и литература</a>
+</li>
+
+    </ul></nav>
+  </aside>
+  <div id="toolbar">
+    <button class="tool-btn" onclick="toggleSidebar()">☰</button>
+    <span class="breadcrumb" id="breadcrumb">Математика в экономике</span>
+    <button class="tool-btn" onclick="changeFontSize(-1)">A−</button>
+    <button class="tool-btn" onclick="changeFontSize(1)">A+</button>
+    <button class="tool-btn" onclick="cycleTheme()">☀ Тема</button>
+    <button class="tool-btn" onclick="window.print()">🖨 Печать</button>
+  </div>
+  <div id="search-results"></div>
+  <main id="main">
+    <div class="section-content active" id="sec-cover">
+<div class="cover-page">
+  <div class="cover-top">
+    <p class="cover-ministry">МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ<br>РЕСПУБЛИКИ КАЗАХСТАН</p>
+    <p class="cover-university">Костанайский инженерно-экономический университет им. М. Дулатова</p>
+  </div>
+  <div class="cover-main">
+    <p class="cover-label">Электронный учебник</p>
+    <p class="cover-subtitle">по дисциплине</p>
+    <h1 class="cover-title">Математика в экономике</h1>
+  </div>
+  <div class="cover-bottom">
+    <p class="cover-city">Костанай 2026</p>
+    <p class="cover-author">Электронный учебник разработан к.ф.-м.н., сеньор-лектором кафедры<br>«Информационных технологий и автоматики» Арепьевой С.В.</p>
+    <p class="cover-desc">Электронный учебник содержит теоретические и практические вопросы математики с точки зрения применимости в экономике. Предназначен для обучающихся образовательных программ «Экономика», «Менеджмент», «Учет и аудит», «Финансы» всех форм обучения.</p>
+  </div>
+</div></div>
+    <div class="section-content" id="sec-intro"><p>ВВЕДЕНИЕ</p>
+<p>Современные требования к уровню экономического образования
+предполагают наличие у выпускников широких математических знаний.</p>
+<p>Данный электронный учебник является дополнением к учебникам и учебным
+пособиям по математике в экономике.</p>
+<p>В учебном пособии представлен учебный материал по математике,
+необходимый для изучения в дальнейшем дисциплин «Статистика», «Анализ
+данных и прогнозирование экономики» и других. Цель разработки автором
+данного пособия – предоставить студентам наиболее полный объем
+актуальной информации и математических знаний в доступной и понятной
+формах.</p>
+<p>Структура учебного пособия следующая. Всего 5 разделов. Каждый раздел
+разбит на подразделы. Параграф содержит теоретический материал (основные
+определения, формулы и т.п.), необходимый для осмысления темы.
+Приводятся методические рекомендации по решению типовых задач.</p>
+<p>Для каждой главы содержатся задачи не только с решениями, но и для
+самостоятельной работы, позволяющие достаточно полно охватить учебный
+материал.</p>
+<p>Для самоконтроля студентам предлагается ответить на контрольные
+вопросы и выполнить задание в тестовой форме.</p>
+<p>В конце пособия приводится список рекомендуемой литературы.</p></div>
+    <div class="section-content" id="sec-s1"><p><strong>1 Элементы линейной алгебры в экономике</strong></p>
+<p><strong>1.1 Матрицы. Определитель.</strong></p>
+<p>Некоторая часть математических моделей экономических объектов
+записываются в матричной форме. Поэтому теория матриц имеет определенное
+значение в экономике. Далее приводятся основные понятия матрицы.</p>
+<p>Матрицей размера <img src="media/image1.png" />
+называется прямоугольная таблица чисел, содержащая <img
+src="media/image2.png" /> строк и <img
+src="media/image3.png" /> столбцов. Числа,
+составляющие матрицу, называют элементами матрицы.</p>
+<p>Матрицы обозначают прописными заглавными буквами латинского алфавита,
+например, <em>А, В, С</em>, …, элементы матрицы: <img
+src="media/image4.png" />, где <img
+src="media/image5.png" />номер строки, <img
+src="media/image6.png" />номер столбца.</p>
+<p>Например,</p>
+<p><img src="media/image7.png" />.</p>
+<p>Рассмотрим пример записи экономических показателей в матричной форме,
+таблица 1.</p>
+<p>Таблица 1 – Таблица распределения ресурсов</p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2">Ресурсы</td>
+<td colspan="2">Отрасли экономики</td>
+</tr>
+<tr class="even">
+<td>Строительство, усл.ед.</td>
+<td>Металлургия, усл.ед.</td>
+</tr>
+<tr class="odd">
+<td>Производственные ресурсы</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Численность работников</td>
+<td>7</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Производственный фонд</td>
+<td>1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Тогда матрица распределения ресурсов имеет вид:</p>
+<p><img src="media/image8.png" /></p>
+<p>Элемент <img src="media/image9.png" />= 7
+показывает численность работников, занятых в строительстве,</p>
+<p>элемент <img src="media/image10.png" />= 3 –
+количество производственного фонда в металлургии.</p>
+<p><em>Виды матриц</em></p>
+<blockquote>
+<p>1. А=<img src="media/image11.png" />- матрица –
+строка;</p>
+<p>2. В =<img src="media/image12.png" />-
+матрица-столбец;</p>
+</blockquote>
+<p>3. Квадратная матрица – матрица, у которой число строк равно числу
+столбцов;</p>
+<p>4. Диагональная матрица – квадратная матрица, у которой все не
+диагональные элементы равны нулю;</p>
+<p>5. Единичная матрица – это диагональная матрица, у которой все
+диагональные элементы равны единице, например,</p>
+<p><img src="media/image13.png" />- единичная
+матрица третьего порядка.</p>
+<p>6. Нулевая матрица – это матрица (любого размера), у которой все
+элементы равны нулю.</p>
+<p><em>Действия над матрицами</em></p>
+<p>1.Умножение матрицы на число.</p>
+<p>Произведением матрицы А на число называется матрица В=А, элементы
+которой <img src="media/image14.png" />, где <img
+src="media/image15.png" />.</p>
+<p>Например,</p>
+<p><img src="media/image16.png" />.</p>
+<p>2.Сложение матриц.</p>
+<p>Суммой двух матриц <img
+src="media/image17.png" /> и <img
+src="media/image18.png" />называется матрица <img
+src="media/image19.png" />, элементы которой равны
+<img src="media/image20.png" />.</p>
+<p>Например,</p>
+<p><img src="media/image21.png" />.</p>
+<p>3.Умножение матриц .</p>
+<p>Произведением матрицы <img
+src="media/image22.png" /> на матрицу <img
+src="media/image23.png" /> называется матрица <img
+src="media/image24.png" />, элементы которой равны
+<img src="media/image25.png" />.</p>
+<p>Например,</p>
+<p><img src="media/image26.png" />.</p>
+<p>4.Возведение в степень.</p>
+<p>Чтобы возвести квадратную матрицу А в степень <em>n</em>, необходимо
+умножить ее <em>n</em> раз саму на себя: <img
+src="media/image27.png" /></p>
+<p><em>n</em> раз</p>
+<p>5. Транспонированной для матрицы А называется матрица А<sup>Т</sup>,
+строки которой являются столбцами матрицы А, а столбцы – строками
+матрицы А. Например,</p>
+<p><img src="media/image28.png" />, <img
+src="media/image29.png" />.</p>
+<p>Операции деления у матриц нет.</p>
+<p><em>Свойства матриц</em></p>
+<p>1) А + В = В +А</p>
+<p>2) А + (В + С) = (А + В) + С</p>
+<p>3) А (ВС) =(А В) С</p>
+<p>4) А (В + С) = А В + АС</p>
+<p>5) АЕ=ЕА=А</p>
+<p>6) АВ ВА</p>
+<p>7) (А<sup>Т</sup>)<sup>Т</sup> =А</p>
+<p>8) (А+В)<sup>Т</sup> = А<sup>Т</sup> + В<sup>Т</sup>.</p>
+<p>Пример 1. Найти значение многочлена <em>f</em>(A) = 3A + B – 5E,
+где</p>
+<p>А=<img src="media/image30.png" />, В=<img
+src="media/image31.png" />.</p>
+<p>Решение. Применяем правила сложения матриц, умножения матрицы на
+число.</p>
+<p>3A = 3<img src="media/image32.png" />=<img
+src="media/image33.png" />, 3A +В=<img
+src="media/image34.png" />+<img
+src="media/image35.png" />=<img
+src="media/image36.png" />,</p>
+<p>3A +В– 5E =<img
+src="media/image37.png" />-5<img
+src="media/image38.png" />=<img
+src="media/image39.png" />-<img
+src="media/image40.png" />=<img
+src="media/image41.png" />.</p>
+<p>Ответ: <em>f</em>(A) =<img
+src="media/image42.png" />.</p>
+<p>Определителем 2-го порядка называется число, определяемое по формуле
+(1):</p>
+<p>= <img src="media/image43.png" />. (1)</p>
+<p>Определителем 3-го порядка называется число, определяемое по формуле
+(2):</p>
+<p><img src="media/image44.png" /></p>
+<p><img src="media/image45.png" />. (2)</p>
+<p>Правило определяющее формулу (2):</p>
+<p><img src="media/image46.png" /></p>
+<p><em>Свойства определителей</em></p>
+<p>Свойство 1. Определитель не изменится, если его строки заменить
+столбцами с теми же номерами, и наоборот.</p>
+<p>Свойство 2. При перестановке двух строк или столбцов определитель
+меняет знак на противоположный.</p>
+<p>Свойство 3. Общий множитель элементов какой либо строки или столбцов
+можно вынести за знак определителя.</p>
+<p>Свойство 4. Определитель равен нулю, если</p>
+<p>а) все элементы какой либо строки или столбца равны нулю</p>
+<p>б) элементы двух строк или столбцов соотственно равны</p>
+<p>в) элементы двух строк или столбцов соотственно пропорциональны</p>
+<p>Свойство 5. Определитель не изменится, если к элементам какой либо
+строки или столбца прибавить соответствующие элементы другой строки или
+столбца умноженные на одно и то же число, не равное нулю.</p>
+<p>Минором элемента <img
+src="media/image47.png" /> определителя <img
+src="media/image48.png" />-го порядка называется
+определитель <img src="media/image49.png" />-го
+порядка, полученный из исходного путем вычеркивания строки и столбца, на
+пересечении которых находится выбранный элемент. Обозначается символом
+<img src="media/image50.png" />.</p>
+<p>Величина <img src="media/image51.png" />
+называется алгебраическим дополнением элемента<img
+src="media/image52.png" />.</p>
+<p>Пример 2. Найти М<sub>11</sub>, М<sub>12</sub>, М<sub>13</sub>,
+А<sub>11</sub>, А<sub>12</sub>, А<sub>13</sub> определителя</p>
+<p><img src="media/image53.png" />.</p>
+<p>Решение. Используя определения минора и алгебраического дополнения,
+находим:</p>
+<p><img src="media/image54.png" /></p>
+<p><img src="media/image55.png" /></p>
+<p><img src="media/image56.png" /></p>
+<p>Ответ: <img src="media/image57.png" /></p>
+<p>Свойство 6 (Теорема разложения). Определитель равен сумме
+произведений элементов любой строки (столбца) на их алгебраические
+дополнения.</p>
+<p>Свойство 7 ( Теорема аннулирования). Сумма произведений элементов
+какой либо строки (столбца) на алгебраические дополнения соответствующих
+элементов другой строки (столбца) равна нулю.</p>
+<p>Пусть дана матрица</p>
+<blockquote>
+<p><img src="media/image58.png" />.</p>
+</blockquote>
+<p>Если <img src="media/image59.png" />, то
+матрица <img src="media/image60.png" /> называется
+невырожденной.</p>
+<p>Матрица <img src="media/image61.png" />
+называется обратной матрице<img
+src="media/image60.png" />, если выполняется
+условие:</p>
+<p><img src="media/image62.png" />.</p>
+<p>Теорема. Для того чтобы квадратная матрица <img
+src="media/image60.png" /> имела обратную матрицу,
+необходимо и достаточно, чтобы она была невырожденной.</p>
+<p>Обратная матрица вычисляется по формуле (3):</p>
+<p><img src="media/image63.png" />. (3)</p>
+<p><strong>1.2 Применение алгебры матриц</strong></p>
+<p>Рассмотрим на примере экономические приложения алгебры матриц.</p>
+<p>Пример 3. Предприятие выпускает три вида продукции П<sub>1</sub>,
+П<sub>2</sub>, П<sub>3</sub>, используя два вида сырья S<sub>1</sub>,
+S<sub>2</sub>. Нормы расхода сырья характеризуются матрицей А:</p>
+<p>П<sub>1</sub> П<sub>2</sub> П<sub>3</sub></p>
+<p><img src="media/image64.png" /><img
+src="media/image65.png" /></p>
+<p>Элемент а<sub>21</sub>=3 в матрице А означает, что на выпуск единицы
+продукции П<sub>1</sub> расходуется 3 единицы сырья S<sub>2</sub>.</p>
+<p>Определить:</p>
+<p>а) затраты сырья, необходимые для осуществления следующего выпуска
+товаров, матрица С:</p>
+<p><img src="media/image66.png" />.</p>
+<p>б) стоимость всего затраченного сырья, если матрица Р – стоимость
+каждого вида сырья</p>
+<p><img src="media/image67.png" />.</p>
+<p>Решение.</p>
+<p>а) затраты сырья обозначим через матрицу S, S = А С</p>
+<p><img src="media/image68.png" /></p>
+<p>Следовательно, затраты сырья S<sub>1</sub> составят 1070 (усл.
+ден.ед.), S<sub>2</sub> – 890 (усл. ден. ед.).</p>
+<p>б) стоимость сырья обозначим через матрицу Т, тогда Т = Р S</p>
+<p><img src="media/image69.png" /></p>
+<p>Таким образом, стоимость всего затраченного сырья составит 48100
+(усл. ден.ед.).</p>
+<p><strong>1.3 Системы линейных алгебраических уравнений</strong></p>
+<p>Общая система из <em>m</em> линейных уравнений с <em>n</em>
+неизвестными имеет вид, формула (4):</p>
+<blockquote>
+<p><img src="media/image70.png" /> . (4)</p>
+</blockquote>
+<p>Приведем пример, в котором условие задачи приводит к составлению
+системы линейных уравнений.</p>
+<p>Пример 4. Поставщик продавал в течение 4-х кварталов года заказчику 4
+вида товаров; <em>а<sub>ki</sub></em> – это известное количество (в
+условных единицах) товара <em>i</em>-го вида (<em>i</em> = 1,2,34),
+проданного в <em>k</em>-ом квартале (<em>k</em> = 1,2,3,4). Цена
+условной единицы каждого из 4-х видов товара <em>х<sub>1</sub>,
+х<sub>2</sub>, х<sub>3</sub>, х<sub>4</sub></em> неизвестна. Требуется
+найти значение этих цен по известным значениям сумм квартальных платежей
+<em>b<sub>1</sub>, b<sub>2</sub>, b<sub>3</sub>, b<sub>4</sub></em>.</p>
+<p>Математической моделью такой задачи будет система 4-х уравнений с
+4-мя неизвестными.</p>
+<p><img src="media/image71.png" /></p>
+<p>В общем случае матрица <img
+src="media/image72.png" /> имеет порядок <img
+src="media/image1.png" /><em>,</em></p>
+<p>состоит из коэффициентов при неизвестных в системе (4) и называется
+матрицей системы уравнений (4).</p>
+<p>Вектор <img src="media/image73.png" />,
+координатами которого являются неизвестные нашей системы, называется
+вектором неизвестных, а вектор <img
+src="media/image74.png" /> – это вектор правых
+частей уравнений.</p>
+<p>Рассмотрим один из методов решения системы линейных уравнений порядка
+<img src="media/image75.png" /> - метод
+Крамера.</p>
+<p>Пусть дана система линейных уравнений, формула (5):</p>
+<p><img src="media/image76.png" /> (5)</p>
+<p>Обозначим</p>
+<p><img src="media/image77.png" />; <img
+src="media/image78.png" />;</p>
+<p><img src="media/image79.png" />; <img
+src="media/image80.png" /></p>
+<p>Теорема 1. Если определитель системы (5) не равен нулю, т.е. <img
+src="media/image81.png" />, то система имеет
+единственное решение, вычисляемое по формулам (6):</p>
+<p><img src="media/image82.png" />; <img
+src="media/image83.png" />; <img
+src="media/image84.png" />. (6)</p>
+<p>Пример 5. Решить систему уравнений методом Крамера</p>
+<p><img src="media/image85.png" /></p>
+<p>Решение. Вычисляем определители по формуле (2):</p>
+<p><img src="media/image86.png" />, <img
+src="media/image87.png" />,</p>
+<p><img src="media/image88.png" />, <img
+src="media/image89.png" />.</p>
+<blockquote>
+<p>Подставляем в (6):</p>
+<p><img src="media/image90.png" />.</p>
+</blockquote>
+<p>Ответ: х = -3, у = 2, z = -1.</p>
+<p><strong>1.4 Модель Леонтьева многоотраслевой экономики</strong></p>
+<p>Рассмотрим экономическую систему, состоящую из <em>n</em> отраслей.
+Обозначим</p>
+<p><img src="media/image91.png" />,</p>
+<p>где <img src="media/image92.png" /> – валовой
+продукт <img src="media/image93.png" />-й
+отрасли.</p>
+<p><img src="media/image94.png" /></p>
+<p>где <img src="media/image95.png" /> – конечный
+продукт <img src="media/image96.png" />-й
+отрасли.</p>
+<p><img src="media/image97.png" />- структурная
+матрица</p>
+<p>Валовой объем продукции любой <img
+src="media/image96.png" />-й отрасли равен
+суммарному объему продукции, потребляемой <img
+src="media/image98.png" />отраслями, и конечного
+продукта.</p>
+<p>В матричной форме это выражение будет иметь вид, формула (7):</p>
+<p>Х=А∙Х+У. (7)</p>
+<p>Уравнение (7) - математическая модель межотраслевого баланса,
+разработана в 1936 году американским экономистом В.Леонтьевым.</p>
+<p>Разрешим уравнение (7) относительно Х:</p>
+<p>Х-АХ=У,</p>
+<p>(Е-А)Х=У</p>
+<p>Если матрица А – продуктивная, то уравнение Леонтьева имеет решение,
+формула (8):</p>
+<p>Х=(Е-А)<sup>-1</sup>У, (8)</p>
+<p>где S=(Е-А)<sup>-1</sup> – матрица полных затрат.</p>
+<p>Пример 6. Рассмотрим две отрасли экономики: легкую промышленность и
+энергетику. Пусть известны прямые затраты, таблица 2:</p>
+<p>Таблица 2 – Исходные данные</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 28%" />
+<col style="width: 30%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2">Отрасли</td>
+<td colspan="2">Прямые затраты</td>
+</tr>
+<tr class="even">
+<td>Легкая промышленность, усл.ед.</td>
+<td>Энергетика, усл.ед.</td>
+</tr>
+<tr class="odd">
+<td>Легкая промышленность</td>
+<td>0,1</td>
+<td>0,3</td>
+</tr>
+<tr class="even">
+<td>Энергетика</td>
+<td>0,2</td>
+<td>0,4</td>
+</tr>
+</tbody>
+</table>
+<p>Определить валовый план выпуск продукции каждой отрасли,
+обеспечивающий реализацию продукции <img
+src="media/image99.png" /> и производственную
+программу.</p>
+<p>Решение. Для решения (8) найдем матрицу В = E - A:</p>
+<p><img src="media/image100.png" />.</p>
+<p>Обратную матрицу к В найдем по формуле (3):</p>
+<p><img src="media/image101.png" />,</p>
+<p><img src="media/image102.png" /></p>
+<p>Определяем валовый план</p>
+<p><img src="media/image103.png" /></p>
+<p>Составляем производственную программу, таблица 3:</p>
+<p>Таблица 3 – Производственная программа</p>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 33%" />
+<col style="width: 30%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2">Отрасли</td>
+<td colspan="2">Прямые затраты</td>
+</tr>
+<tr class="even">
+<td>Легкая промышленность</td>
+<td>Энергетика</td>
+</tr>
+<tr class="odd">
+<td>Легкая промышленность</td>
+<td>0,125500=2550</td>
+<td>0,368500=20550</td>
+</tr>
+<tr class="even">
+<td>Энергетика</td>
+<td>0,225500=5100</td>
+<td>0,468500=27400</td>
+</tr>
+</tbody>
+</table>
+<p>Ответ: продукция легкой промышленности должна составлять 25500
+усл.ед., из них 2550 усл.ед. оставляет себе, 20550 усл.ед. поставляет
+энергетической отрасли и реализует 2400 усл.ед. Отрасль энергетики
+должна выпустить 68500 усл.ед. продукции, из них 5100 усл.ед. поставляет
+легкой промышленности, 27400 усл.ед. оставляет себе и реализует 36000
+усл.ед.</p>
+<p><strong>Контрольные вопросы</strong></p>
+<p>1.Сформулируйте определение матрицы.</p>
+<p>2.Перечислите виды матриц.</p>
+<p>3.Укажите, какие действия можно выполнять над матрицами.</p>
+<p>4.Запишите формулы, по которым вычисляют определители второго и
+третьего порядков.</p>
+<p>5.Изложите свойства определителя.</p>
+<p>6.Какая формула используется для нахождения обратной матрицы?</p>
+<p>7.Приведите определение системы алгебраических уравнений.</p>
+<p>8.Запишите формулы Крамера и условие их использования.</p>
+<p>9.Обоснуйте важность элементов линейной алгебры в экономических
+расчетах.</p>
+<p>10. Сформулируйте уравнение межотраслевого баланса.</p>
+<p><strong>Тестовые задания</strong></p>
+<p>1. Найдите <img src="media/image104.png" />,
+если <img src="media/image105.png" />:</p>
+<p>а)<img src="media/image106.png" /></p>
+<p>б)<img src="media/image107.png" /></p>
+<p>в) <img src="media/image108.png" /></p>
+<p>г) <img src="media/image108.png" /></p>
+<p>д) <img src="media/image109.png" />.</p>
+<p>2. Найдите А∙В, если <img
+src="media/image110.png" /> и <img
+src="media/image111.png" />:</p>
+<p>а)<img src="media/image112.png" /></p>
+<p>б)<img src="media/image113.png" /></p>
+<p>в) <img src="media/image114.png" /></p>
+<p>г) <img src="media/image115.png" /></p>
+<p>д) <img src="media/image116.png" /></p>
+<p>3. Вычислите определитель матрицы <img
+src="media/image117.png" />:</p>
+<p>а) 3</p>
+<p>б) -3</p>
+<p>в) 33</p>
+<p>г) -33</p>
+<p>д) 0.</p>
+<p>4. Вычислите обратную матрицу А<sup>-1</sup> , если <img
+src="media/image118.png" />:</p>
+<p>а)<img src="media/image119.png" /></p>
+<p>б)<img src="media/image120.png" /></p>
+<p>в) <img src="media/image121.png" /></p>
+<p>г) <img src="media/image122.png" /></p>
+<p>д) <img src="media/image123.png" /></p>
+<p>5. Укажите решение матричного уравнения АХ = В:</p>
+<p>а) Х = В/А</p>
+<p>б) Х = А/В</p>
+<p>в) Х = В<sup>-1</sup>А</p>
+<p>г) Х = А<sup>-1</sup>В</p>
+<p>д) Х = А<sup>-1</sup>В<sup>-1</sup>.</p>
+<p>6.Сделайте вывод, о том, что если к элементам какой-либо строки
+прибавить соответствующие элементы другой строки, то величина
+определителя:</p>
+<p>а) не изменится</p>
+<p>б) будет равна нулю</p>
+<p>в) изменит свой знак на противоположный</p>
+<p>г) будет равна единице</p>
+<p>д) изменится в <img
+src="media/image124.png" />раз.</p>
+<p>7. Укажите уравнение Леонтьева многоотраслевого баланса:</p>
+<p>а) АХ=Y</p>
+<p>б) АХ+У=Х</p>
+<p>в) АХ-У=Х</p>
+<p>г) АХ+Е=Х</p>
+<p>д) AX+Y=E.</p>
+<p>8. Найдите х<sub>1</sub>+ х<sub>2</sub> из системы уравнений по
+формулам Крамера <img
+src="media/image125.png" /></p>
+<p>а) 1</p>
+<p>б) 9</p>
+<p>в) -20</p>
+<p>г) –9</p>
+<p>д) 16.</p>
+<p>9. Укажите размерность матрицы <img
+src="media/image126.png" />:</p>
+<p>а) <img src="media/image127.png" /></p>
+<p>б) <img src="media/image128.png" /></p>
+<p>в) <img src="media/image129.png" /></p>
+<p>г) <img src="media/image130.png" /></p>
+<p>д) <img src="media/image131.png" />.</p>
+<p>10. Найти алгебраическое дополнение <img
+src="media/image132.png" /> определителя <img
+src="media/image133.png" />:</p>
+<p>а) 4</p>
+<p>б) -4</p>
+<p>в) -15</p>
+<p>г) 15</p>
+<p>д) 10.</p>
+<p>11. Укажите единичную матрицу:</p>
+<p>а)<img src="media/image134.png" /></p>
+<p>б)<img src="media/image135.png" /></p>
+<p>в) <img src="media/image136.png" /></p>
+<p>г) <img src="media/image137.png" /></p>
+<p>д) <img src="media/image138.png" /></p>
+<p>12. Вычислите минор М<sub>23</sub> матрицы <img
+src="media/image139.png" />:</p>
+<p>а) 0</p>
+<p>б) –1</p>
+<p>в) 1</p>
+<p>г) 2</p>
+<p>д) 5.</p>
+<p>13. Сделайте вывод: если матрица В является обратной к матрице А,
+то:</p>
+<p>а) АВ = Е</p>
+<p>б) В/А = Е</p>
+<p>в) АВ = 1</p>
+<p>г) А/В = Е</p>
+<p>д) А + В = Е.</p>
+<p>14. Складывать можно только матрицы:</p>
+<p>а) квадратные</p>
+<p>б) одинаковых размеров</p>
+<p>в) произвольных размеров</p>
+<p>г) с размерами <img
+src="media/image140.png" /></p>
+<p>д) любые.</p>
+<p>15. Сделайте вывод, при каком условии применимы формулы Крамера:</p>
+<p>а) <img src="media/image141.png" /></p>
+<p>б) <img src="media/image142.png" /></p>
+<p>в) <img src="media/image81.png" /></p>
+<p>г) <img src="media/image143.png" /></p>
+<p>д) <img src="media/image144.png" />.</p>
+<p><strong>Контрольные задания</strong></p>
+<p>Задание 1. Дан определитель <img
+src="media/image145.png" /> <img
+src="media/image146.png" /></p>
+<p>а) Вычислить алгебраическое дополнение <img
+src="media/image147.png" />.</p>
+<p>б) Вычислить минор <img
+src="media/image148.png" />.</p>
+<p>Задание 2. Производство состоит из трех цехов. Каждый цех выпускает
+один вид продукции. Известна матрица прямых затрат <img
+src="media/image149.png" /> и количество <img
+src="media/image150.png" /> продукции каждого
+цеха, предназначенного для реализации. Найти коэффициенты полных затрат,
+валовой план каждого цеха и составить производственную программу.</p>
+<p><img src="media/image151.png" /> <img
+src="media/image152.png" />.</p>
+<p>Задание 3. В таблице 4 приведены данные об исполнении баланса за
+отчетный период в усл. ден. ед.</p>
+<p>Таблица 4 – Исходные данные</p>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 16%" />
+<col style="width: 17%" />
+<col style="width: 20%" />
+<col style="width: 23%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td rowspan="2"><p>Отрасль</p>
+<p>производства</p></td>
+<td colspan="2">Потребление</td>
+<td rowspan="2"><p>Конечный</p>
+<p>продукт</p></td>
+<td rowspan="2"><p>Валовой</p>
+<p>выпуск</p></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Энергетика</td>
+<td>7</td>
+<td>21</td>
+<td>72</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td><p>Машино-</p>
+<p>строение</p></td>
+<td>12</td>
+<td>15</td>
+<td>73</td>
+<td>100</td>
+</tr>
+</tbody>
+</table>
+<p>Вычислить необходимый объем валового выпуска каждой отрасли, если
+конечное потребление первой отрасли увеличится в 2 раза, а второй
+отрасли сохранится на прежнем уровне.</p>
+<p>Задание 4. Даны матрицы <img
+src="media/image153.png" /> Найти:</p>
+<p>а) <em>3А + 5В</em> б) <em>В<sup>2</sup></em> в)
+<em>В<sup>3</sup></em> г) <em>ВА</em> д) <em>АЕ</em> е)
+<em>А<sup>-1</sup></em></p>
+<p>ж) <em>f (A)</em> от матрицы <em>А,</em> если <img
+src="media/image154.png" /><em>f (х) =
+2х<sup>2</sup> -4.</em></p>
+<p>Задание 5. Решить матричное уравнение: <img
+src="media/image155.png" />.</p>
+<p>Задание 6. Решить методом Крамера систему линейных уравнений двумя
+способами:</p>
+<blockquote>
+<p><img src="media/image156.png" />.</p>
+</blockquote>
+<p>Задача 7. Найти произведение АВ и сравнить с матрицей ВА.</p>
+<p><img src="media/image157.png" />.</p>
+<p>Задание 8. Вычислить обратную матрицу <img
+src="media/image158.png" />.</p>
+<p>Задание 9. Даны две матрицы</p>
+<p><img src="media/image159.png" />.</p>
+<p>Построить матрицу С = 2А-3В + А<sup>Т</sup>.</p>
+<p>Задание 10. Найти произведение матриц АВ и ВА, если они существуют.
+Сравните матрицы-произведения.</p>
+<p><img src="media/image160.png" />.</p></div>
+    <div class="section-content" id="sec-s2"><p><strong>2 Элементы аналитической геометрии</strong></p>
+<p><strong>2. 1 Вектор. Действия над векторами</strong></p>
+<p>Вектором называется направленный отрезок <img
+src="media/image161.png" /> с начальной точкой
+<em>А</em> и конечной точкой <em>В</em>, обозначается <img
+src="media/image161.png" />, рисунок 1.</p>
+<p>В</p>
+<p><img src="media/image162.png" /></p>
+<p>А</p>
+<p>Рисунок 1</p>
+<p>Длиной <img src="media/image163.png" /> вектора
+<img src="media/image161.png" /> называется число,
+равное длине отрезка <em>АВ</em>, изображающего вектор.</p>
+<h1
+id="векторы-лежащие-на-параллельных-прямых-или-на-одной-и-той-же-прямой-называются-коллинеарными.">
+Векторы, лежащие на параллельных прямых (или на одной и той же прямой),
+называются коллинеарными.</h1>
+<p>Два (ненулевых) вектора <img
+src="media/image164.png" /> и <img
+src="media/image165.png" /> равны, если они
+сонаправлены и имеют один и тот же модуль.</p>
+<p>Рассмотрим векторы <img
+src="media/image166.png" /> и <img
+src="media/image167.png" />.</p>
+<p>Тройка векторов <img
+src="media/image168.png" />, по которым
+осуществлено разложение вектора, называется координатным базисом.</p>
+<p>Представление вектора в виде суммы компонент называется разложением
+этого вектора по базису <img
+src="media/image169.png" />.</p>
+<p><em>Действия над векторами</em></p>
+<p>1. Два вектора равны, если равны их координаты.</p>
+<p>2. При сложении векторов, заданных в координатной форме, их
+координаты складываются, формула (9):</p>
+<p><img src="media/image170.png" />. (9)</p>
+<p>3. При вычитании векторов, заданных в координатной форме, их
+координаты вычитаются, формула (10):</p>
+<p><img src="media/image171.png" />. (10)</p>
+<p>4. При умножении вектора на скаляр необходимо все его координаты
+умножить на , формула (11):</p>
+<p><img src="media/image172.png" />. (11)</p>
+<p>Скалярным произведением вектора <img
+src="media/image173.png" /> на вектор <img
+src="media/image174.png" /> называется
+произведение их модулей на косинус угла между ними, формула (12):</p>
+<p><img src="media/image175.png" />. (12)</p>
+<p>Скалярное произведение векторов, заданных в координатной форме имеет
+вид, формула (13):</p>
+<p><img src="media/image176.png" /> . (13)</p>
+<p>Формула для вычисления длины вектора, формула (14):</p>
+<p><img src="media/image177.png" />. (14)</p>
+<p>Пример 7. Найти длины векторов <img
+src="media/image178.png" />, <img
+src="media/image179.png" /> и их скалярное
+произведение.</p>
+<p>Решение. По формуле (14) вычисляем:</p>
+<p><img src="media/image180.png" />;</p>
+<p><img src="media/image181.png" />.</p>
+<p>Скалярное произведение находим по формуле (15):</p>
+<p><img src="media/image182.png" />;</p>
+<p>Ответ: <img src="media/image183.png" />, <img
+src="media/image184.png" />, 0.</p>
+<p>Скалярное произведение имеет следующий экономический смысл.</p>
+<p>Пусть вектор</p>
+<p><img src="media/image185.png" /> - план выпуска
+продукции,</p>
+<p>где <img src="media/image186.png" /> -
+количество <em>i</em>-го продукта, выпускаемого фирмой,</p>
+<p><img src="media/image187.png" /> - вектор
+стоимости единицы этих</p>
+<p>продуктов, тогда доход фирмы имеет вид, формула (15):</p>
+<p><img src="media/image188.png" />. (15)</p>
+<p>Из формулы (12) выражается угол между векторами, формула (16):</p>
+<p><img src="media/image189.png" />. (16)</p>
+<p>Пример 8. Найти угол между векторами <img
+src="media/image190.png" /> и <img
+src="media/image191.png" />.</p>
+<p>Решение. По формуле (16) имеем:</p>
+<p><img src="media/image192.png" />,</p>
+<p><img src="media/image193.png" />.</p>
+<p>Ответ: <img src="media/image193.png" />.</p>
+<p><strong>2.2 Прямая и плоскость</strong></p>
+<p>Всякая прямая в декартовой системе координат может быть представлена
+уравнением прямой первой степени и, обратно, всякое уравнение первой
+степени относительно х и у определяет прямую линию.</p>
+<p>Рассмотрим прямую, не параллельную осям координат. Положение ее на
+плоскости вполне определяется заданием угла наклона прямой к
+положительному направлению оси ОХ и величиной отрезка ОВ, отсекаемого
+прямой на оси OY, рисунок 2. Обозначим этот угол через .</p>
+<p>Величину отрезка ОВ обозначим через <em>b</em>. Пусть М(х,у) –
+произвольная точка, лежащая на прямой.</p>
+<p>у</p>
+<p>М (х,у)</p>
+<p>В К</p>
+<p>х</p>
+<p>О</p>
+<p>Рисунок 2 – Прямая с угловым коэффициентом</p>
+<p>Проведем прямые ВК и МК, параллельные осям координат. Получим
+прямоугольный треугольник МВК, для которого верно соотношение, формула
+(17):</p>
+<p><img src="media/image194.png" />. (17)</p>
+<p>Тангенс угла наклона прямой к оси ОХ называют угловым коэффициентом
+прямой.</p>
+<p>Обозначают его буквой <em>к</em>, т.е. <img
+src="media/image195.png" />.</p>
+<p>Из рисунка 2 видно, что МК= y- b, ВК=х.</p>
+<p>Равенство (17) теперь можно записать в виде:</p>
+<p><img src="media/image196.png" />,</p>
+<p>или окончательно, формула (18):</p>
+<p><img src="media/image197.png" />. (18)</p>
+<p>Уравнение прямой вида (18) называют уравнением прямой c угловым
+коэффициентом.</p>
+<p>Общее уравнение первой степени относительно х и у имеет вид, формула
+(19):</p>
+<p>Ax+By+C=0, (19)</p>
+<p>где А, В, С – произвольные числа, не равные нулю одновременно.</p>
+<p>Пример 9. Написать уравнение с угловым коэффициентом для прямой,
+заданной общим уравнением 2х+3у+7=0.</p>
+<p>Решение. Разрешим уравнение относительно у:</p>
+<p><img src="media/image198.png" />.</p>
+<p>Видно, что угловой коэффициент <img
+src="media/image199.png" />, а величина отрезка,
+отсекаемого прямой на оси OY, <img
+src="media/image200.png" />.</p>
+<p>Ответ: <img src="media/image198.png" />.</p>
+<p>Пусть прямая имеет угловой коэффициент <em>к</em> и М<sub>0</sub>
+(х<sub>0</sub>,у<sub>0</sub>) – точка, которая принадлежит этой прямой.
+Тогда уравнение прямой имеет вид, формула (20):</p>
+<p><img src="media/image201.png" /> (20)</p>
+<p>Какова бы ни была плоскость, всегда можно указать вектор,
+перпендикулярный ей. Такой вектор называют нормальным или нормаль –
+вектором или вектором нормали.</p>
+<p>Обозначают обычно буквой <img
+src="media/image202.png" />, а буквами <em>А, В,
+С</em> обозначают координаты этого вектора, <img
+src="media/image203.png" />, рисунок 3.</p>
+<p><img src="media/image204.png" /></p>
+<p>Рисунок 3 – Плоскость</p>
+<p>Пусть <img src="media/image205.png" /> -
+текущая точка плоскости, М<sub>0</sub> (х<sub>0</sub>, у<sub>0</sub>,
+z<sub>0</sub>) – известная точка плоскости.</p>
+<p>Так как вектор <img
+src="media/image206.png" />, то их скалярное
+произведение равно нулю: <img
+src="media/image207.png" />.</p>
+<p>Или в координатной форме, формула (21):</p>
+<p><img src="media/image208.png" />. (21)</p>
+<p>Уравнение (21) называют уравнением плоскости, проходящей через данную
+точку и имеющую нормаль-вектор.</p>
+<p>Преобразуем уравнение (21), собрав в одно слагаемое все
+постоянные:</p>
+<p><img src="media/image209.png" />.</p>
+<p>Обозначим выражение в скобках одной буквой <em>D</em>, получим
+формулу (22):</p>
+<p><img src="media/image210.png" /> (22)</p>
+<p>Уравнение (22) называют общим уравнением плоскости.</p>
+<p><strong>2.3 Экономические приложения</strong></p>
+<p>Рассмотрим некоторые аспекты применения аналитической геометрии при
+решении задач с экономическим содержанием.</p>
+<p>Пример 10. Коммерческий банк, участвующий в строительстве объектов в
+центре г. Астана, предпринял попытки по получению кредитов в трех банках
+«Альфа-банк», «Бизнес-банк», «Столичный банк». Каждый из них предоставил
+кредиты в размерах, соответственно 20, 40, 45 млрд. тенге под годовую
+процентную ставку 40, 25 и 30 %. Определить, сколько придется платить по
+истечении года за кредиты, взятые у банков.</p>
+<p>Решение. Обозначим</p>
+<p><img src="media/image211.png" /> - вектор
+кредитов</p>
+<p><img src="media/image212.png" /> - вектор
+процентных ставок.</p>
+<p>Сумму платежей находим по формуле (23):</p>
+<p><img src="media/image213.png" /> (23)</p>
+<p>П=201,4+401,25+451,3=136,5 млрд. тенге.</p>
+<p>Ответ: 136,5 млрд. тенге.</p>
+<p>Пример 11. Доход от продажи 200 штук товара составляет 60000 тенге, а
+от продажи 1000 штук – 200000 тенге. Определить доход от продажи 400
+штук товара, при условии, что функция дохода линейна.</p>
+<p>Решение. Обозначим М<sub>1</sub> (200;60000), М<sub>2</sub>
+(1000;200000).</p>
+<p>Подставляем в (20):</p>
+<p>у-60000 =<img
+src="media/image214.png" />(х-200),</p>
+<p>у-60000 =175(х-200),</p>
+<p>у=175х+25000.</p>
+<p>При х=400 находим у= 95000 тенге.</p>
+<p>Ответ: 95000 тенге.</p>
+<p>Пример 12. На экспериментальном заводе транспортной техники города М,
+были определены ежесуточные экономические показатели, таблица 5:</p>
+<p>Таблица 5 – Экономические показатели</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 19%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Вид изделия</td>
+<td><p>Расход сырья,</p>
+<p>усл.ед.</p></td>
+<td><p>Время изготовления,</p>
+<p>усл.ед.</p></td>
+<td>Количество изделий,ед.</td>
+<td><p>Цена изделий,</p>
+<p>усл. ден.ед.</p></td>
+</tr>
+<tr class="even">
+<td>Двигатель</td>
+<td>50</td>
+<td>120</td>
+<td>6</td>
+<td>90000</td>
+</tr>
+<tr class="odd">
+<td>Аккумулятор</td>
+<td>40</td>
+<td>150</td>
+<td>5</td>
+<td>14000</td>
+</tr>
+<tr class="even">
+<td>Кузов</td>
+<td>60</td>
+<td>420</td>
+<td>7</td>
+<td>50000</td>
+</tr>
+<tr class="odd">
+<td>Фильтры</td>
+<td>90</td>
+<td>220</td>
+<td>4</td>
+<td>300000</td>
+</tr>
+</tbody>
+</table>
+<p>Необходимо найти цены на сельскохозяйственную технику, расходы и
+затраты сырья.</p>
+<p>Решение. Для рассмотрения производственного процесса введем векторы:
+вектор расхода сырья; вектор времени; вектор изделия товара; вектор
+цены. В соответствии с данными таблицы 5:</p>
+<p>(50;40;60;90); (72, 15, 42,20); (6;5;7;4);
+(90000;14000;50000;300000).</p>
+<p>Очевидно, что соответствующие скалярные произведения векторов,
+представляющие искомые величины, будут представлены в виде трех других
+векторов:</p>
+<p>6∙120+5∙150+7∙420+4∙220=720+750+2940+880=5290 (усл. ед.),</p>
+<p>6∙50+5∙40+7∙60+4∙90=300+200+420+360=1280 (усл. ед.),</p>
+<p>6∙90000+5∙14000+7∙50000+4∙300000=</p>
+<p>=540000+70000+350000+1200000=2160000 (усл. ден. ед.).</p>
+<p>Ответ: 1280; 5290; 2160000.</p>
+<p><strong>Контрольные вопросы</strong></p>
+<p>1.Сформулируйте определение вектора.</p>
+<p>2.Перечислите основные операции над векторами.</p>
+<p>3.Укажите определение скалярного произведения.</p>
+<p>4.Запишите формулу для вычисления угла между векторами.</p>
+<p>5.Перечислите основные уравнения прямой на плоскости.</p>
+<p>6. Что понимают под плоскостью в математике?</p>
+<p>7.Приведите определение нормаль вектора.</p>
+<p>8.Запишите общее уравнение плоскости.</p>
+<p>9.Перечислите частные случаи уравнения плоскости.</p>
+<p>10. Опишите экономические приложения вектора.</p>
+<p><strong>Тестовые задания</strong></p>
+<p>1. Найти длину вектора <img
+src="media/image215.png" />:</p>
+<p>а) 1</p>
+<p>б) 12</p>
+<p>в) 17</p>
+<p>г) <img src="media/image216.png" /></p>
+<p>д) 4.</p>
+<p>2. Определить угол между векторами: <img
+src="media/image217.png" />, <img
+src="media/image218.png" />:</p>
+<p>а) <img src="media/image219.png" /></p>
+<p>б) <img src="media/image220.png" /></p>
+<p>в) <img src="media/image221.png" /></p>
+<p>г) <img src="media/image222.png" /></p>
+<p>д) <img src="media/image223.png" />.</p>
+<p>3. Скалярное произведение векторов <img
+src="media/image224.png" />, <img
+src="media/image225.png" /> равно:</p>
+<p>а) 15</p>
+<p>б) <img src="media/image226.png" /></p>
+<p>в) 17</p>
+<p>г) <img src="media/image227.png" /></p>
+<p>д) 8.</p>
+<p>4. Найти длину вектора а -в, если <img
+src="media/image228.png" />, <img
+src="media/image229.png" />:</p>
+<p>а) 4</p>
+<p>б)3</p>
+<p>в)41</p>
+<p>г) 40</p>
+<p>д)<img src="media/image230.png" /></p>
+<p>5. Найти проекцию вектора <img
+src="media/image231.png" /> на ось Оу:</p>
+<p>а) -2</p>
+<p>б) 2</p>
+<p>в)1</p>
+<p>г) -6</p>
+<p>д) -3.</p>
+<p>6.Найти угловой коэффициент прямой <img
+src="media/image232.png" />:</p>
+<p>а) 3/5</p>
+<p>б) -3/5</p>
+<p>в) 2/5</p>
+<p>г) 5/3</p>
+<p>д) -5/2.</p>
+<p>7. Укажите верное утверждение о прямой у = -х:</p>
+<p>а) параллельна оси Оу</p>
+<p>б) имеет угловой коэффициент k = -1</p>
+<p>в) перпендикулярна оси Оу</p>
+<p>г) образует с осью Ох угол 45<sup>0</sup></p>
+<p>д) перпендикулярна оси Ох.</p>
+<p>8.Уравнение прямой, отсекающей на оси OY отрезок b=3 и составляющей с
+осью ОХ угол <img
+src="media/image233.png" />=45<sup>0</sup> имеет
+вид:</p>
+<p>а) у=х+3</p>
+<p>б) у= -х+3</p>
+<p>в) у = х+1/3</p>
+<p>г) у –х = 1/3</p>
+<p>д) у-х-3=0.</p>
+<p>9. Укажите верное утверждение о прямой у=3х+1:</p>
+<p>а) проходит через начало координат</p>
+<p>б) имеет угловой коэффициент k =1</p>
+<p>в) отсекает по оси OY отрезок b=1</p>
+<p>г) образует с осью Ох угол 45<sup>0</sup></p>
+<p>д) отсекает по оси оси ОХ отрезок b=3.</p>
+<p>10. Уравнение прямой, параллельной на оси OY и составляющей с осью ОХ
+угол <img
+src="media/image233.png" />=90<sup>0</sup> имеет
+вид:</p>
+<p>а) у=х+1</p>
+<p>б) у=3</p>
+<p>в) у -1=0</p>
+<p>г) у –х = 1/3</p>
+<p>д) х-3=0.</p>
+<p>11. Укажите верное утверждение о плоскости у-2=0:</p>
+<p>а) перпендикулярна оси OХ</p>
+<p>б) параллельна плоскости ОУZ</p>
+<p>в) параллельна оси ОХ</p>
+<p>г) перпендикулярна плоскости ОХZ</p>
+<p>д) параллельна плоскости ОХZ.</p>
+<p>12. Дана плоскость х – 2у +3z +3=0. Укажите для нее верное
+утверждение:</p>
+<p>а) она имеет нормальный вектор <img
+src="media/image234.png" /></p>
+<p>б) имеет нормальный вектор <img
+src="media/image235.png" /></p>
+<p>в) параллельна плоскости -2х+4у-6z+11=0</p>
+<p>г) она проходит через точку А(0;0;1)</p>
+<p>д) она проходит через точку А(-2;1;-1).</p>
+<p>13. Укажите общее уравнение плоскости в пространстве:</p>
+<p>а) Ax+ By+Cz+D=0</p>
+<p>б) Ax+ By =0</p>
+<p>в) Ax+ By+C=0</p>
+<p>г) A<sub>1</sub> x+ B<sub>1</sub> y+C<sub>1</sub> z =0</p>
+<p>д) Ax+ Cz+D=0.</p>
+<p>14. Уравнением координатной плоскости ОУZ имеет вид, укажите:</p>
+<p>а) у = 0</p>
+<p>б) z = 0</p>
+<p>в) х = 0</p>
+<p>г) у + z = 0</p>
+<p>д) х = 2.</p>
+<p>15. Уравнение плоскости, проходящей через т. М(-1,3,0) и
+перпендикулярной вектору <img
+src="media/image236.png" /> имеет вид:</p>
+<p>а) 4х + 2у + z – 2 = 0</p>
+<p>б) 4х + 2у + z – 5 = 0</p>
+<p>в) -х + 3у – 2 = 0</p>
+<p>г) -х + 3у + 7 = 0</p>
+<p>д) х – 3у – 2 = 0.</p>
+<p><strong>Контрольные задания</strong></p>
+<p>Задание 1. Предприятие «Домик в деревне» выпускает ежесуточно
+следующую продукцию: молоко, кефир, сметану и йогурт. Основные
+производственно-экономические показатели предприятия приведены в таблице
+6. Следует рассчитать следующие ежесуточные показатели: расход сырья
+<em>S,</em> затраты рабочего времени <em>Т</em> и стоимость <em>Р</em>,
+выпускаемой продукции предприятия.</p>
+<p>Таблица 6 – Производственно-экономические показатели</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 19%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Вид продукции</td>
+<td>Количество изделий, л</td>
+<td>Расход сырья, л</td>
+<td>Норма времени изготовления, ч/л</td>
+<td>Цена изделия ден. ед./л</td>
+</tr>
+<tr class="even">
+<td>Молоко</td>
+<td></td>
+<td>60</td>
+<td>6</td>
+<td>120</td>
+</tr>
+<tr class="odd">
+<td>Кефир</td>
+<td>40</td>
+<td>50</td>
+<td>8</td>
+<td>160</td>
+</tr>
+<tr class="even">
+<td>Сметана</td>
+<td>20</td>
+<td>50</td>
+<td>8</td>
+<td>240</td>
+</tr>
+<tr class="odd">
+<td>Йогурт</td>
+<td>20</td>
+<td>40</td>
+<td>8</td>
+<td>250</td>
+</tr>
+</tbody>
+</table>
+<p>Задание 2. В 2022 году средняя цена данного товара была 15 усл. ден.
+ед., в 2023 году - 18 усл. ден. ед. Найти зависимость цены товара от
+номера года, при условии, что тенденция роста сохранится, т.е. цена
+будет увеличиваться на одно и то же число. Составить прогноз средней
+цены на три года.</p>
+<p>Задание 3. Предложение S и спрос D на муку в период 2010-2020 г.г.
+выражены функциями: S=0,8р+0,5, D= -0,4р+1,5, где р – цена муки
+(ден.ед), S и D в центнерах. Найти рыночную цену муки. (Рыночная цена
+товара – это цена, при которой его предложение на рынке и спрос
+совпадают).</p>
+<p>Задание 4. Издержки у (в тенге) на изготовление партии деталей
+находится в линейной зависимости от объема партии х. Для первого
+варианта технологического процесса известно, что у=210 х+5600. Для
+второго варианта известно, что у=29000 (тенге) при х=120 деталей и
+у=105500 тенге при х=460 деталей. Провести оценку двух вариантов
+технологического процесса и найти себестоимость продукции для обоих
+вариантов при х=225 деталей.</p>
+<p>Задание 5. Даны две точки М<sub>1</sub>(6;-1;8) и
+М<sub>2</sub>(1;-2;0). Составить уравнение плоскости, проходящей через
+точку М<sub>1</sub> перпендикулярно вектору <img
+src="media/image237.png" /></p>
+<p>Задание 6. Даны координаты трех точек <img
+src="media/image238.png" />, <img
+src="media/image239.png" />, <img
+src="media/image240.png" />. Найти площадь
+треугольника <em>АВС</em>.</p>
+<p>Задание 7. Вычислить угол между векторами <img
+src="media/image241.png" /> и <img
+src="media/image242.png" />, если <img
+src="media/image243.png" />.</p>
+<p>Задание 8. Для прямой М<sub>1</sub>М<sub>2</sub>, где М<sub>1</sub>
+(2,1), М<sub>2</sub> (6,-2) написать уравнение с угловым коэффициентом,
+в отрезках и общее уравнение. Начертить график прямой.</p>
+<p>Задание 9. В треугольнике М<sub>0</sub>М<sub>1</sub>М<sub>2</sub>,
+где М<sub>0</sub>(3,2), М<sub>1</sub>(-2,5), М<sub>2</sub> (6,-2) найти
+уравнение меридианы, высоты, проведенных из вершины М<sub>0</sub>, а
+также уравнение средней линии EF, параллельной основанию
+М<sub>1</sub>М<sub>2</sub>. Вычислить длину найденной высоты.</p>
+<p>Задание 10. Написать уравнение прямой, проходящей через точку</p>
+<p>М<sub>0</sub> (1,-1,1), имеющей направляющий вектор <img
+src="media/image244.png" />.</p></div>
+    <div class="section-content" id="sec-s3"><p><strong>3 Функции одной переменной</strong></p>
+<p><strong>3.1 Предел функции. Сложные проценты в экономике</strong></p>
+<p>Число <em>А</em> называется пределом числовой последовательности <img
+src="media/image245.png" />, если для любого даже
+сколь угодно малого положительного числа 0 найдется такой номер
+<em>N</em>, <em>N=N( )</em>, что для всех членов последовательности с
+номерами</p>
+<p><em>n N</em> верно неравенство (24.1):</p>
+<p><img src="media/image246.png" /> (24.1)</p>
+<p>Обозначают:</p>
+<p><img src="media/image247.png" /></p>
+<p>Число <em>А</em> называется пределом функции <em>у = f (x)</em>,
+<em>x</em>, если для любого даже сколь угодно малого положительного
+числа 0 найдется такое положительное число <em>S 0</em>, <em>S=S(
+)</em>, что для всех x таких, что <img
+src="media/image248.png" /> верно неравенство
+(24.2):</p>
+<p><img src="media/image249.png" /> (24.2)</p>
+<p>Обозначают:</p>
+<p><img src="media/image250.png" /></p>
+<p><em>Основные теоремы о пределах</em></p>
+<p>Теорема 1 Функция не может иметь более одного предела.</p>
+<p>Теорема 2 Предел алгебраической суммы(разности) конечного числа
+функций равен такой же сумме(разности) пределов этих функций, формула
+(25):</p>
+<p><img src="media/image251.png" />. (25)</p>
+<p>Теорема 3 Предел произведения конечного числа функции равен
+произведению пределов этих функций, формула (26):</p>
+<p><img src="media/image252.png" />. (26)</p>
+<p>Теорема 4 Предел частного двух функций равен частному пределов этих
+функций, формула (27):</p>
+<p><img src="media/image253.png" />, <img
+src="media/image254.png" />. (27)</p>
+<p>Теорема 5 Если</p>
+<p><img src="media/image255.png" />, <img
+src="media/image256.png" />,</p>
+<p>то предел сложной функции равен, формула (28):</p>
+<p><img src="media/image257.png" />. (28)</p>
+<p>Теорема 6 Если в некоторой окружности точки х<sub>0</sub> <em>f
+(x)</em> &lt; g(x), то верна формула (29):</p>
+<p><img src="media/image258.png" />. (29)</p>
+<p>Теорема 7 Если числовая последовательность <img
+src="media/image245.png" /> монотонна и
+ограниченна, то она имеет предел.</p>
+<p><em>Замечательные пределы</em></p>
+<p>Первым замечательным пределом называется предел, формула (30):</p>
+<p><img src="media/image259.png" />. (30)</p>
+<p>Следствиями первого замечательного предела являются пределы, формулы
+(31)-(33):</p>
+<p><img src="media/image260.png" />, (31)</p>
+<p><img src="media/image261.png" />, (32)</p>
+<p><img src="media/image262.png" />. (33)</p>
+<p>Рассмотрим числовую последовательность <img
+src="media/image263.png" />.</p>
+<p>Вычислим значения некоторых членов последовательности</p>
+<p><img src="media/image264.png" />,<img
+src="media/image265.png" />,<img
+src="media/image266.png" />,…., <img
+src="media/image267.png" />,….</p>
+<p>Последовательность является возрастающей, ограниченной и по теореме 7
+имеет предел, формула (34):</p>
+<p><img src="media/image268.png" />, (34)</p>
+<p>где е ≈ 2,718281.</p>
+<p>Число е – иррациональное число, число Эйлера. Формулу (34) называют
+вторым замечательным пределом.</p>
+<p>Для функции</p>
+<p><img src="media/image269.png" /></p>
+<p>верно, формула (35):</p>
+<p><img src="media/image270.png" />. (35)</p>
+<p>Для</p>
+<p><img src="media/image271.png" /></p>
+<p>верна формула (36), которая тоже выражает второй замечательный
+предел:</p>
+<p><img src="media/image272.png" />. (36)</p>
+<p>При вычислении пределов так же используются следующие замечательные
+пределы, формулы (37) – (41):</p>
+<p><img src="media/image273.png" /> (37)</p>
+<p><img src="media/image274.png" /> (38)</p>
+<p><img src="media/image275.png" /> (40)</p>
+<p><img src="media/image276.png" />. (41)</p>
+<p>Пример 13. Вычислить предел функции</p>
+<p><img src="media/image277.png" /></p>
+<p>Решение. По определению:</p>
+<p><img src="media/image278.png" />.</p>
+<p>Ответ: 1.</p>
+<p>Пример 14. Вычислить предел функции</p>
+<p><img src="media/image279.png" /></p>
+<p>Решение. Сначала определим тип неопределенности.</p>
+<p><img src="media/image280.png" />.</p>
+<p>Делим числитель и знаменатель дроби на х<sup>2</sup> (наивысшая здесь
+степень х):</p>
+<p><img src="media/image281.png" />.</p>
+<p>Ответ: <img src="media/image282.png" />.</p>
+<p>Пример 15. Вычислить предел функции</p>
+<p><img src="media/image283.png" /></p>
+<p>Решение. Сначала определим тип неопределенности.</p>
+<p><img src="media/image284.png" /></p>
+<p>Используя известные формулы разложения многочлена на множители,
+получим:</p>
+<p><img src="media/image285.png" />.</p>
+<p>Ответ: <img src="media/image286.png" /></p>
+<blockquote>
+<p>Пример 16. Вычислить предел функции</p>
+<p><img src="media/image287.png" />.</p>
+</blockquote>
+<p>Решение. Сначала определим тип неопределенности.</p>
+<p><img src="media/image288.png" /></p>
+<p>Для раскрытия неопределенности используем первый замечательный
+предел, формулу (30):</p>
+<p><img src="media/image289.png" /></p>
+<p>Ответ: <img src="media/image290.png" /></p>
+<p>Экономические приложения пределов выражены в задачах о начислении
+процентов.</p>
+<p>Обозначим через <em>Q<sub>t</sub></em> – размер вклада через
+<em>t</em> лет, <em>Q<sub>0</sub></em> – первоначальный вклад в банке,
+<em>p</em> - процент начисления, <em>n</em> – количество начислений
+процентов в год. Начисления по сложным процентам выполняют по формуле
+(42):</p>
+<p><img src="media/image291.png" /> (42)</p>
+<p>Если проценты начисляются непрерывно, т.е. <em>n</em> , то
+используется формула (43):</p>
+<p><img src="media/image292.png" /> (43)</p>
+<p>Пример 17. Первоначальный вклад, положенный в банк под 10% годовых,
+составил 60000 тенге. Найти размер вклада через 5 лет при начислении
+процентов:</p>
+<p>а) ежегодно;</p>
+<p>б) ежеквартально;</p>
+<p>в) ежемесячно;</p>
+<p>г) непрерывно.</p>
+<p>Решение.<img src="media/image293.png" />% ,
+<img src="media/image294.png" /> лет, <img
+src="media/image295.png" /> тенге. Используем
+формулу (42).</p>
+<p>а) Если проценты начисляются ежегодно, то <img
+src="media/image296.png" />:</p>
+<p><img src="media/image297.png" /> тенге.</p>
+<p>б) Если проценты начисляются ежеквартально, то <img
+src="media/image298.png" />:</p>
+<p><img src="media/image299.png" /> тенге.</p>
+<p>в) Если проценты начисляются ежемесячно, то <img
+src="media/image300.png" />:</p>
+<blockquote>
+<p><img src="media/image301.png" /> тенге.</p>
+</blockquote>
+<p>г) При начислении процентов непрерывно, используем формулу (43):</p>
+<p><img src="media/image302.png" /> тенге.</p>
+<p>Ответ: а) 69631 тенге б) 98317 тенге в) 98522 тенге г) 98923
+тенге.</p>
+<p><strong>3.2 Производная функции. Исследование функций</strong></p>
+<p>Производной функции <em>у=f(x)</em> по <em>х</em> называется предел
+отношения приращения функции к приращению аргумента, когда последнее
+стремится к нулю, формула (44):</p>
+<p><img src="media/image303.png" />. (44)</p>
+<p>Пусть функция <em>u=u(t)</em> выражает объем произведенной продукции
+к моменту времени <em>t</em>. Среднее значение производительности труда
+в момент времени <em>t</em> , формула (45):</p>
+<p><img src="media/image304.png" />. (45)</p>
+<p>Производительность труда в момент времени <em>t</em> , формула
+(46):</p>
+<p><img src="media/image305.png" />. (46)</p>
+<p>Экономический смысл производной формулы (46) - производительность
+труда равна производной от объема произведенной продукции по времени,
+формула (47):</p>
+<p><img src="media/image306.png" />. (47)</p>
+<p><em>Правила дифференцирования</em></p>
+<p>Пусть <em>U=U(x)</em> и <em>V=V(x)</em> дифференцируемые функции,
+тогда справедливы следующие правила дифференцирования:</p>
+<p>1. <img src="media/image307.png" />.</p>
+<p>2. <img src="media/image308.png" />.</p>
+<p>3. <img src="media/image309.png" />.</p>
+<p>4. <img src="media/image310.png" />.</p>
+<p>5. <img src="media/image311.png" />.</p>
+<p>Если <img src="media/image312.png" /> т.е.,
+<img src="media/image313.png" />- сложная функция,
+составленная из дифференцируемых функций, то справедлива формула
+(48):</p>
+<p><img src="media/image314.png" />. (48)</p>
+<p>На основе определения производной и правил дифференцирования
+сформированы производные основных элементарных функций:</p>
+<p>1. <img src="media/image315.png" />, в
+частности, <img src="media/image316.png" />.</p>
+<p>2. <img src="media/image317.png" /> в
+частности, <img src="media/image318.png" /></p>
+<p>3. <img src="media/image319.png" /> в
+частности, <img src="media/image320.png" /></p>
+<p>4. <img src="media/image321.png" /></p>
+<p>5. <img src="media/image322.png" /></p>
+<p>6. <img src="media/image323.png" /></p>
+<p>7. <img src="media/image324.png" /></p>
+<p>8. <img src="media/image325.png" /></p>
+<p>9. <img src="media/image326.png" /></p>
+<p>10. <img src="media/image327.png" /></p>
+<p>11. <img src="media/image328.png" /></p>
+<p>Пример 18. Найти производную функции<img
+src="media/image329.png" />.</p>
+<p>Решение. Воспользуемся правилами дифференцирования произведения,
+формулой (48):</p>
+<p><img src="media/image330.png" />;</p>
+<p><img src="media/image331.png" /></p>
+<p>Ответ: <img src="media/image332.png" /></p>
+<p>Поведение функции тесно связано со значениями её производных, со
+знаком производных первого и второго порядков. Если функция <img
+src="media/image333.png" />, имеет конечную
+производной в каждой точке отрезка <img
+src="media/image334.png" />, то ее поведение можно
+исследовать с помощью производной <img
+src="media/image335.png" />.</p>
+<p>Интервалы возрастания и убывания <img
+src="media/image336.png" /> определяются знаком
+<img src="media/image337.png" />. Интервалы
+возрастания и убывания называют интервалами монотонности.</p>
+<p>Если дифференцируемая функция <img
+src="media/image338.png" /> возрастает на
+некотором интервале<img
+src="media/image339.png" />, то её производная
+положительна <img src="media/image340.png" />.</p>
+<p>Если функция <img src="media/image341.png" />
+непрерывно на отрезке <img
+src="media/image342.png" /> и дифференцируема в
+этом промежутке, причем <img
+src="media/image343.png" />, то функция <img
+src="media/image344.png" /> является возрастающей
+на данном отрезке.</p>
+<p>Если дифференцируемая функция <img
+src="media/image345.png" /> убывает на некотором
+интервале<img src="media/image346.png" />, то её
+производная отрицательна <img
+src="media/image347.png" />.</p>
+<p>Чтобы найти интервалы возрастания и убывания функции, необходимо:</p>
+<p>1. Найти область определения.</p>
+<p>2. Продифференцировать функцию и приравнивать производную нулю.</p>
+<p>3. Решая это уравнение, найдем корни уравнения, разобьем область
+определения данной функции этими точками (корнями) на интервалы
+монотонности.</p>
+<p>4.Определяя знак производной в любой точке каждого интервала,
+определим, где функция возрастает, а где убывает.</p>
+<p>Пример 19. Найти интервалы монотонности функции</p>
+<p><img src="media/image348.png" />.</p>
+<p>Решение.</p>
+<ol type="1">
+<li><p>Область определения <img
+src="media/image349.png" />.</p></li>
+<li><p>Найдем производную <img
+src="media/image350.png" />.</p></li>
+<li><p>Находим критические точки</p></li>
+</ol>
+<blockquote>
+<p><img src="media/image351.png" />.</p>
+</blockquote>
+<p>4.Область определения <img
+src="media/image352.png" /> разбиваем с помощью
+этих точек на интервалы и на каждом интервале определяем знак
+производной, рисунок 4.</p>
+<p>Рисунок 4 – Интервалы монотонности</p>
+<p>Как видно из рисунка 4 на интервалах <img
+src="media/image353.png" /> и <img
+src="media/image354.png" /> <img
+src="media/image355.png" />, функция</p>
+<p>возрастает, на интервале <img
+src="media/image356.png" /> <img
+src="media/image357.png" />, следовательно,
+функция убывает.</p>
+<p>Ответ: функция убывает при <img
+src="media/image358.png" />, возрастает при <img
+src="media/image359.png" />.</p>
+<p>Функция <img src="media/image360.png" /> имеет
+максимум <img src="media/image361.png" />в точке
+<img src="media/image362.png" />, если существует
+такая окрестность точки <img
+src="media/image363.png" />, что для всех точек
+<img src="media/image364.png" />, принадлежащих
+этой окрестности, выполняется неравенство <img
+src="media/image365.png" />&lt;<img
+src="media/image366.png" />.</p>
+<p>Функция <img src="media/image367.png" /> имеет
+минимум <img src="media/image368.png" />в точке
+<img src="media/image369.png" />, если существует
+такая окрестность точки <img
+src="media/image370.png" />, что для всех точек
+<img src="media/image371.png" />, принадлежащих
+этой окрестности, выполняется неравенство <img
+src="media/image372.png" />&gt;<img
+src="media/image373.png" />.</p>
+<p>Необходимый признак существования экстремума:</p>
+<p>Если <img src="media/image374.png" /> имеет в
+точке <img src="media/image375.png" /> экстремум и
+дифференцируема в этой точке, то <img
+src="media/image376.png" />.</p>
+<p>Обращение в нуль производной в точке, еще не достаточно, чтобы
+утверждать, что в этой точке существует экстремум. Однако искать точки
+экстремума следует среди тех, в которых производная равна нулю. Такие
+точки называют критическими.</p>
+<p>Достаточный признак существования экстремума.</p>
+<p>Если непрерывная функция <img
+src="media/image377.png" /> имеет производную <img
+src="media/image378.png" /> во всех точках
+некоторого интервала, содержащего стационарную точку <img
+src="media/image379.png" />, и если производная
+<img src="media/image380.png" /> при переходе
+аргумента слева направо через критическую точку <img
+src="media/image381.png" /> меняет знак с плюса на
+минус, то критическая точка <img
+src="media/image382.png" /> есть точка максимума,
+а при перемене знака с минуса на плюс – точка минимума.</p>
+<p>Пример 20. Найти экстремум функции по данным примера 19.</p>
+<p>Решение. Критические точки функции:</p>
+<p><img src="media/image383.png" />.</p>
+<p>Из рисунка 4 видно, что при переходе через <img
+src="media/image384.png" />производная функции
+меняет свой знак с + на - . Значит, <em>х<sub>1</sub></em> – точка
+максимума. При переходе через <img
+src="media/image385.png" /> производная функции
+меняет свой знак с – на + . Значит, <em>х<sub>2</sub></em> – точка
+минимума.</p>
+<p><img src="media/image386.png" /></p>
+<p><img src="media/image387.png" /></p>
+<p>Ответ: <img src="media/image388.png" /><img
+src="media/image389.png" /></p>
+<ol start="3" type="1">
+<li><p><strong>Применение в экономике</strong></p></li>
+</ol>
+<p>Логарифмическая производная функции <img
+src="media/image390.png" /> называется
+относительной скоростью изменения функции или ее темпом роста, формула
+(49):</p>
+<p><img src="media/image391.png" />. (49)</p>
+<p>Экономический смысл логарифмической производной <strong>—
+это</strong> измерение относительной чувствительности (эластичности)
+одной экономической величины к изменению другой.</p>
+<p>Логарифмическая производная в экономике измеряет эластичность —
+процентное изменение результата в ответ на процентное изменение
+фактора.</p>
+<p>Эластичность функции <img
+src="media/image392.png" /> – это предел отношения
+относительного изменения функции к относительному изменению аргумента,
+формула (50):</p>
+<p><img src="media/image393.png" />. (50)</p>
+<p>В вычислениях используют формулу (51):</p>
+<p><img src="media/image394.png" />. (51)</p>
+<p>Экономический смысл эластичности функции заключается в том, что она
+показывает относительную (процентную) чувствительность одного
+экономического показателя к изменению другого.</p>
+<p>Эластичность показывает, на сколько процентов изменится результат y
+при увеличении фактора x на 1%, при прочих равных условиях.</p>
+<h3 id="свойства-эластичности"><em>Свойства эластичности</em></h3>
+<p>1.E &gt;1 — высокая чувствительность: результат меняется быстрее
+фактора.</p>
+<p>2.0&lt; E &lt;1— низкая чувствительность: результат реагирует
+слабо.</p>
+<p>3.E =1— пропорциональная зависимость.</p>
+<p>4.E =0— результат не зависит от фактора.</p>
+<p>5.E &lt;0— обратная зависимость (например, спрос и цена).</p>
+<p>Эластичность функции позволяет оценивать реакцию экономических
+показателей на изменения цен, доходов, ресурсов; не зависит от единиц
+измерения, что облегчает сравнение разных рынков и периодов;
+используется для прогнозирования и принятия решений (ценообразование,
+налоговая политика, инвестиции). Например, ценовая эластичность спроса —
+реакция объема спроса на изменение цены; доходная эластичность — реакция
+спроса на изменение дохода; эластичность выпуска по фактору производства
+— вклад ресурса в рост выпуска.</p>
+<p>Пример 21. Количество прдукции, выпускаемой за смену бригадой рабочих
+определяется функцией <img
+src="media/image395.png" />, <img
+src="media/image396.png" />, где <img
+src="media/image397.png" /> - рабочее время. Найти
+производительность труда, скорость и темп изменения производительности
+через час после начала работы и за час до окончания работы.</p>
+<p>Решение. Производительность труда по формуле (47):</p>
+<p><img src="media/image398.png" /></p>
+<p>Скорость изменения производительности:</p>
+<p><img src="media/image399.png" /></p>
+<p>Темп изменения производительности по формуле (49):</p>
+<p><img src="media/image400.png" />.</p>
+<p>При <img src="media/image401.png" />=1 и <img
+src="media/image401.png" />=7:</p>
+<p><img src="media/image402.png" />(ед/ч), <img
+src="media/image403.png" /> (ед/ч<img
+src="media/image404.png" />), <img
+src="media/image405.png" />(ед/ч),</p>
+<p><img src="media/image406.png" />(ед/ч ), <img
+src="media/image407.png" />(ед/ч<img
+src="media/image408.png" />), <img
+src="media/image409.png" /> (ед/ч ).</p>
+<p>К концу рабочего дня производительность труда снизилась; снизились
+скорость и темп изменения производительности к концу рабочего дня.</p>
+<p>Пример 22. Зависимость между себестоимостью единицы продукции
+<em>у</em> (тыс.тенге) и выпуском продукции <em>х</em> (млрд. тенге)
+имеет вид у = - 0,2х+60. Найти эластичность себестоимости при выпуске
+продукции, равном 40 млн. тенге.</p>
+<p>Решение. По формуле (51):</p>
+<p><img src="media/image410.png" /></p>
+<p>При х=40</p>
+<p><img src="media/image411.png" /></p>
+<p>Увеличение выпуска продукции на 1% приведет к снижению себестоимости
+на 0,15 %.</p>
+<p>Ответ: -0,15.</p>
+<ol start="4" type="1">
+<li><p><strong>Интегрирование функции</strong></p></li>
+</ol>
+<p>Функция <em>F(x)</em> - первообразная от функции <em>f(x)</em> на
+отрезке <img src="media/image412.png" /> если во
+всех точках этого отрезка выполняется равенство <img
+src="media/image413.png" />.</p>
+<p>Если функция <em>F(x)</em> является первообразной для <em>f(x)</em>,
+то <em>F(x)+С</em> называется неопределенным интегралом от функции
+<em>f(x)</em>, формула (52):</p>
+<p><img src="media/image414.png" /> (52)</p>
+<p><em>Свойства интеграла</em></p>
+<p>1. <img src="media/image415.png" /></p>
+<p>2. <img src="media/image416.png" /></p>
+<p>3. <img src="media/image417.png" /></p>
+<p>4. <img src="media/image418.png" /></p>
+<p>5. <img src="media/image419.png" /></p>
+<p><em>Правила интегрирования</em></p>
+<p>Если <img src="media/image420.png" /> то</p>
+<p>1. <img src="media/image421.png" /></p>
+<p>2. <img src="media/image422.png" /></p>
+<p>3. <img src="media/image423.png" /></p>
+<p><em>Таблица интегралов</em></p>
+<p>1. <img src="media/image424.png" /> 11. <img
+src="media/image425.png" /></p>
+<p>2. <img src="media/image426.png" /> 12. <img
+src="media/image427.png" /></p>
+<p>3. <img src="media/image428.png" /> 13. <img
+src="media/image429.png" /></p>
+<p>4. <img src="media/image430.png" /> 14. <img
+src="media/image431.png" /></p>
+<p>5. <img src="media/image432.png" /> 15. <img
+src="media/image433.png" /></p>
+<p>6. <img src="media/image434.png" /> 16. <img
+src="media/image435.png" /></p>
+<p>7. <img src="media/image436.png" /> 17. <img
+src="media/image437.png" /></p>
+<p>8. <img src="media/image438.png" /> 18. <img
+src="media/image439.png" /></p>
+<p>9. <img src="media/image440.png" /> 19. <img
+src="media/image441.png" /></p>
+<p>10. <img src="media/image442.png" /> 20. <img
+src="media/image443.png" /></p>
+<p>Пример 23. Найти неопределенный интеграл <img
+src="media/image444.png" />.</p>
+<p>Решение. Используя алгебраические преобразования, приходим к
+табличному интегралу:</p>
+<p><img src="media/image445.png" /></p>
+<p><img src="media/image446.png" />.</p>
+<p><em>Метод замены переменных</em></p>
+<p>Пусть требуется найти интеграл <img
+src="media/image447.png" />, причем
+непосредственно подобрать первообразную для <em>f(x)</em> нет
+возможности, но известно, что она существует. Используется формула
+замены переменной, формула (53):</p>
+<p><img src="media/image448.png" /> (53)</p>
+<p>Метод интегрирования по частям</p>
+<p>Если <em>u</em> = <em>u(х)</em> и <em>v</em> = <em>v(х)</em> -
+дифференцируемые функции, то верно (54):</p>
+<p><img src="media/image449.png" />. (54)</p>
+<p>Определенный интеграл - число, равное пределу последовательности
+интегральных сумм, когда шаг разбиения стремится к нулю, формула
+(55):</p>
+<p><img src="media/image450.png" />, <img
+src="media/image451.png" />=max<img
+src="media/image452.png" />, (55)</p>
+<p>где <img src="media/image453.png" /> - шаг
+разбиения, <em>x</em> – переменная интегрирования,<em>а</em> и
+<em>в</em> – нижняя и верхняя границы интегрирования, <img
+src="media/image454.png" /> - область
+интегрирования.</p>
+<p>Формула Ньютона-Лейбница, формула (56):</p>
+<p><img src="media/image455.png" />, (56)</p>
+<p>где <img src="media/image456.png" /> т.е. <img
+src="media/image457.png" /> является первообразной
+от функции <img src="media/image458.png" /> на
+промежутке <img src="media/image459.png" />.</p>
+<p>Пример 24. Вычислить определенный интеграл <img
+src="media/image460.png" />.</p>
+<p>Решение.</p>
+<p><img src="media/image461.png" /></p>
+<p><img src="media/image462.png" />.</p>
+<p>Вычисление определенного интеграла с помощью замены переменной,
+формула (57):</p>
+<p><img src="media/image463.png" /> = <img
+src="media/image464.png" /> (57)</p>
+<p>Интегрирование по частям с помощью формулы (58):</p>
+<p><img src="media/image465.png" />. (58)</p>
+<p><strong>3.5 Приложения в экономике</strong></p>
+<p>Пусть функция <em>z=f(t)</em> описывает изменение производительности
+некоторого производства с течением времени. Объем продукции <em>U</em>,
+произведенной за промежуток времени [0, T], формула (59):</p>
+<p><img src="media/image466.png" /> (59)</p>
+<p>Пример 25. Изменение производительности производства с течением
+времени от начала внедрения нового технологического процесса задается
+функцией</p>
+<blockquote>
+<p><img src="media/image467.png" />,</p>
+</blockquote>
+<p>где <em>t</em> - время в месяцах. Найти объем продукции,
+произведенной за пятый месяц года.</p>
+<p>Решение. Используя формулу (59):</p>
+<blockquote>
+<p><img src="media/image468.png" /><img
+src="media/image469.png" /></p>
+</blockquote>
+<p>Ответ: 25,3 усл.ед.</p>
+<p>Определение начальной суммы по ее конечной величине, полученной через
+<em>t</em> лет при годовом проценте <em>p</em>, называемой
+дисконтированием находят по формуле (60):</p>
+<p><img src="media/image470.png" />. (60)</p>
+<p>В формуле (60) <em>f(t)</em> выражает поступающий ежегодно доход,
+<img src="media/image471.png" /> – удельная
+процентная ставка.</p>
+<p>Пример 26. Определить дисконтированный доход за 7 лет при процентной
+ставке 10 %, если первоначальные капиталовложения составили 5 млн.тенге
+и планируется ежегодно увеличивать капиталовложения на 1 млн. тенге.</p>
+<p>Решение. По условию задачи <em>f(t)= 5+1t=5+t.</em> По формуле (60)
+составим интеграл</p>
+<p><img src="media/image472.png" />,</p>
+<p>который решается с помощью формулы (58):</p>
+<p><img src="media/image473.png" /></p>
+<p><img src="media/image474.png" /></p>
+<p>К=40 млн. тенге. Экономический смысл: для получения итоговой суммы
+через 7 лет ежегодных капиталовложений от 5 до 12 млн.тенге аналогично
+первоначальному вложению в 40 млн.тенге при той же процентной
+ставке.</p>
+<p>Ответ: 40 млн. тенге.</p>
+<p><strong>Контрольные вопросы</strong></p>
+<p>1.Сформулируйте определение предела функции.</p>
+<p>2.Запишите замечательные пределы.</p>
+<p>3. По какой формуле вычисляют сложные проценты?</p>
+<p>4.Сформулируйте экономический смысл производной.</p>
+<p>5.Перечислите правила дифференцирования.</p>
+<p>6.Опишите вопросы применения производной в экономике.</p>
+<p>7.Запишите определение неопределенного интеграла.</p>
+<p>8.Перечислите основные методы интегрирования.</p>
+<p>9. Сформулируйте свойства неопределенного интеграла.</p>
+<p>10.Укажите применение интеграла в задачах экономики.</p>
+<p><strong>Тестовые задания</strong></p>
+<p>1. Укажите первый замечательный предел:</p>
+<p>а) <img src="media/image475.png" /></p>
+<p>б) <img src="media/image476.png" /></p>
+<p>в) <img src="media/image477.png" /></p>
+<p>г) <img src="media/image478.png" /></p>
+<p>д) <img src="media/image479.png" />.</p>
+<p>2.Вычислить предел последовательности <img
+src="media/image480.png" /><img
+src="media/image481.png" />:</p>
+<p>а) 0</p>
+<p>б) ∞</p>
+<p>в) <img src="media/image482.png" /></p>
+<p>г) 2</p>
+<p>д) 4.</p>
+<p>3.Вычислить интеграл <img
+src="media/image483.png" />:</p>
+<p>а) <img src="media/image484.png" /></p>
+<p>б) <img src="media/image485.png" /></p>
+<p>в) <img src="media/image486.png" /></p>
+<p>г) <img src="media/image487.png" /></p>
+<p>д) <img src="media/image488.png" />.</p>
+<p>4.Найдите предел <img
+src="media/image489.png" />:</p>
+<p>а) <img src="media/image490.png" /></p>
+<p>б) 0</p>
+<p>в) <img src="media/image491.png" /></p>
+<p>г) 5</p>
+<p>д) <img src="media/image492.png" />.</p>
+<p>5. Найдите темп изменения функции у = х<sup>3</sup> + 2х<sup>2</sup>
+- 4:</p>
+<p>а) Т<sub>у</sub> = 3х<sup>2</sup> + 4х</p>
+<p>б) Т<sub>у</sub> = <img
+src="media/image493.png" /><img
+src="media/image494.png" /></p>
+<p>в) Т<sub>у</sub> = <img
+src="media/image495.png" /></p>
+<p>г) Т<sub>у</sub> = <img
+src="media/image496.png" /></p>
+<p>д) Т<sub>у</sub> = <img
+src="media/image497.png" /><img
+src="media/image494.png" /><img
+src="media/image494.png" /></p>
+<p>6. Найдите эластичность функции у = х<sup>12</sup>:</p>
+<p>а) Е<sub>х</sub> = 12-х<sup>11</sup></p>
+<p>б) Е<sub>х</sub> = 12х<sup>12</sup></p>
+<p>в) Е<sub>х</sub> = 12</p>
+<p>г) Е<sub>х</sub> <img
+src="media/image498.png" /></p>
+<p>д) Е<sub>х</sub> = <img
+src="media/image499.png" /></p>
+<p>7. Объем продукции выражен функцией U = - <img
+src="media/image500.png" />t<sup>3</sup> + <img
+src="media/image501.png" />t<sup>2</sup> + 5t +
+50, где t-рабочее время в часах. Найти производительность труда через 2
+часа после начала работы:</p>
+<p>а) 7,4 (ед./ч)</p>
+<p>б) 5,3 (ед./ч)</p>
+<p>в) 12, 2 (ед/ч)</p>
+<p>г) 10,2 (ед/ч)</p>
+<p>д) 2,4 (ед/ч).</p>
+<ol start="8" type="1">
+<li><p>Найдите интеграл <img
+src="media/image502.png" />:</p></li>
+</ol>
+<p>а) х + с</p>
+<p>б) <img src="media/image503.png" /></p>
+<p>в) <img src="media/image504.png" /></p>
+<p>г) <img src="media/image505.png" /></p>
+<p>д) сtgx + c.</p>
+<p>9.Укажите формулу Ньютона-Лейбница:</p>
+<p>а) <img src="media/image506.png" /></p>
+<p>б) <img src="media/image507.png" /></p>
+<p>в)<img src="media/image508.png" /></p>
+<p>г) <img src="media/image509.png" /></p>
+<p>д) <img src="media/image510.png" /></p>
+<p>10.Укажите формулу вычисления объема произведенной продукции за
+определенный промежуток времени:</p>
+<p>а) <img src="media/image511.png" /></p>
+<p>б) <img src="media/image512.png" /></p>
+<p>в)<img src="media/image513.png" /></p>
+<p>г) <img src="media/image514.png" /></p>
+<p>д) <img src="media/image515.png" />.</p>
+<p>11. Найдите производную функции у = хcos x:</p>
+<p>а) cos x + хsin x</p>
+<p>б) -sin x</p>
+<p>в) 1 - sin x</p>
+<p>г) cos x – х sin x</p>
+<p>д) cos x + sin x.</p>
+<p>12.Найти точки экстремума функции у = х<sup>3</sup> - 12х:</p>
+<p>а) x = -2 - max х = 2 - min</p>
+<p>б) х = -2 -min х = 2 - max</p>
+<p>в) экстремумов нет</p>
+<p>г) х = -1-max х = 3 -min</p>
+<p>д) х = -1 -min х = 3 -max</p>
+<p>13. Укажите формулу нахождения дисконтирования:</p>
+<p>а)<img src="media/image516.png" /></p>
+<p>б) <img src="media/image517.png" /></p>
+<p>в) <img src="media/image470.png" /></p>
+<p>г) <img src="media/image518.png" /></p>
+<p>д) <img src="media/image519.png" />.</p>
+<p>14. Укажите формулу начисления процентов начисляются непрерывно:</p>
+<p>а)<img src="media/image520.png" /></p>
+<p>б) <img src="media/image521.png" /></p>
+<p>в) <img src="media/image522.png" /></p>
+<p>г) <img src="media/image523.png" /></p>
+<p>д) <img src="media/image524.png" /></p>
+<p>15. Найдите интеграл: <img
+src="media/image525.png" />:</p>
+<p>а) -<img src="media/image526.png" /></p>
+<p>б) <img src="media/image527.png" /></p>
+<p>в) <img src="media/image528.png" /></p>
+<p>г) <img src="media/image529.png" /></p>
+<p>д) -<img src="media/image530.png" /></p>
+<p><strong>Контрольные задания</strong></p>
+<p>Задание 1. Первоначальный вклад, положенный в банк под 8 % годовых,
+составил 500000 тенге. Найти размер вклада через 6 лет при начислении
+процентов:</p>
+<p>а) ежегодно;</p>
+<p>б) ежеквартально;</p>
+<p>в) ежемесячно4</p>
+<p>г) непрерывно.</p>
+<p>Задание 2. Количество прдукции, выпускаемой за смену бригадой рабочих
+определяется функцией <img
+src="media/image531.png" />, <img
+src="media/image396.png" />, где <img
+src="media/image397.png" /> - рабочее время. Найти
+производительность труда, скорость и темп изменения производительности
+через час после начала работы и за час до окончания работы.</p>
+<p>Задание 3. Найти производную функции <img
+src="media/image532.png" />.</p>
+<p>Задание 4. Найти интеграл <img
+src="media/image533.png" />.</p>
+<p>Задание 5. Изменение производительности производства с течением
+времени от начала внедрения нового технологического процесса задается
+функцией <img src="media/image534.png" />, где
+t-время в месяцах. Найти объем продукции, произведенной за шестой месяц
+года.</p>
+<ol>
+<li><p>Задание 6. Вычислить <img
+src="media/image535.png" />.</p></li>
+</ol>
+<blockquote>
+<p>Задание 7. Найти интервалы монотонности и экстремумы функции</p>
+<p><img src="media/image536.png" />.</p>
+</blockquote>
+<p>Задание 8. Забором длиной 24 м требуется огородить с трех сторон
+прямоугольный палисадник наибольшей площади. Найти размеры
+палисадника.</p>
+<p>Задание 9. Определить размеры открытого бассейна с квадратным дном,
+при которых на облицовку стен и дна пойдет наименьшее количество
+материала. Объем бассейна <img
+src="media/image537.png" />фиксирован.</p>
+<p>Задание 10. Требуется выделить прямоугольную площадку земли в 512
+м<img src="media/image538.png" />, огородить её
+забором и разделить загородкой на три равные части параллельно одной из
+сторон площадки. Каковы должны быть размеры площадки, чтобы на постройку
+пошло наименьшее количество материала?</p></div>
+    <div class="section-content" id="sec-s4"><p><strong>4 Функции нескольких переменных</strong></p>
+<p><strong>4.1 Основные понятия</strong></p>
+<p>Функция нескольких переменных – функция <em>n</em> чисел
+<em>(х<sub>1</sub>, х<sub>2</sub>,…, х<sub>n</sub>)</em> которым
+ставится в соответствие единственное число <em>у</em>:</p>
+<p><img src="media/image539.png" />.</p>
+<p>Пишут</p>
+<p><img src="media/image540.png" />.</p>
+<p>Примеры функций, которые описывают в экономике различные процессы:
+линейная функция, квадратная, функция полезности, производственная
+функция Кобба – Дугласа.</p>
+<p>Линией уровня называется множество точек, в которых функция принимает
+одно и то же значение равное С: <img
+src="media/image541.png" />.</p>
+<p>Пусть дана функция <img
+src="media/image542.png" />. Частные производные
+определяют по формулам (61) - (62):</p>
+<p><img src="media/image543.png" />. (61)</p>
+<p><img src="media/image544.png" />. (62)</p>
+<p>Пример 27. Найти частные производные функции <img
+src="media/image545.png" />.</p>
+<p>Решение. В решении используем формулы (61) - (62). Чтобы найти
+частную производную по <img
+src="media/image546.png" />, считаем <img
+src="media/image547.png" /> постоянной величиной,
+т.е. <img src="media/image548.png" />. Тогда</p>
+<p><img src="media/image549.png" />.</p>
+<p>Аналогично, дифференцируя по<img
+src="media/image550.png" />, считаем <img
+src="media/image551.png" />постоянной величиной,
+т.е. <img src="media/image552.png" />:</p>
+<p><img src="media/image553.png" />.</p>
+<p>Ответ: <img src="media/image554.png" />, <img
+src="media/image555.png" />.</p>
+<p>Полным дифференциалом функции <img
+src="media/image542.png" /> называется главная,
+линейная относительно <img
+src="media/image556.png" /> и <img
+src="media/image557.png" /> часть приращения
+функции и определяется по формулам (63) - (64):</p>
+<p><img src="media/image558.png" /> (63)</p>
+<p><img src="media/image559.png" />. (64)</p>
+<p>Пример 28. Найти полный дифференциал функции <img
+src="media/image560.png" />.</p>
+<p>Решение. Используем формулу (64). Найдем частные производные, формулы
+(61) - (62):</p>
+<p><img src="media/image561.png" /></p>
+<p><img src="media/image562.png" /></p>
+<p><img src="media/image563.png" /></p>
+<p><img src="media/image564.png" /></p>
+<p>Получим:</p>
+<p><img src="media/image565.png" />.</p>
+<p>Ответ: <img src="media/image566.png" />.</p>
+<p>Производной по направлению функции <img
+src="media/image542.png" /> называется предел
+отношения приращения функции в данном направлении к <img
+src="media/image567.png" /> при <img
+src="media/image568.png" /> и определяется по
+формуле (65):</p>
+<p><img src="media/image569.png" />, (65)</p>
+<p>где <img src="media/image570.png" /> - вектор
+направления, направляющие косинусы находят по известным формулам
+(66)-(67):</p>
+<p><img src="media/image571.png" /> (66)</p>
+<p><img src="media/image572.png" />. (67)</p>
+<p>Пример 29. Найти производную функции <img
+src="media/image573.png" /> в точке <img
+src="media/image574.png" /> в направлении вектора
+<img src="media/image575.png" />, где <img
+src="media/image576.png" />.</p>
+<p>Решение. Найдем вектор <img
+src="media/image577.png" /> и его направляющие
+косинусы по формулам (66)-(67):</p>
+<p><img src="media/image578.png" /></p>
+<p><img src="media/image579.png" /> , <img
+src="media/image580.png" />.</p>
+<p>Вычисляем значения частных производных в точке <img
+src="media/image581.png" />:</p>
+<p><img src="media/image582.png" /> <img
+src="media/image583.png" /></p>
+<p>Подставляем в (65):</p>
+<p><img src="media/image584.png" /></p>
+<p>Ответ: <img src="media/image585.png" />.</p>
+<p>Градиент функции <img
+src="media/image542.png" /> - вектор, который
+своими координатами имеет частные производные, формула (68):</p>
+<p><img src="media/image586.png" />. (68)</p>
+<p>Производная в направлении градиента, формула (69):</p>
+<p><img src="media/image587.png" />. (69)</p>
+<p><strong>4.2 Применение в экономической теории</strong></p>
+<p><em>Частные эластичности функции</em></p>
+<p>Частные эластичности функции <img
+src="media/image542.png" />определяют по формулам
+(70)-(71):</p>
+<p><img src="media/image588.png" />, (70)</p>
+<p><img src="media/image589.png" />. (71)</p>
+<p>Экономический смысл: <img
+src="media/image590.png" /> показывает, на сколько
+процентов изменится функция <em>Z</em>, если <em>х</em> изменится на 1%
+при <em>у=const.</em></p>
+<p><img src="media/image591.png" /> показывает, на
+сколько процентов изменится функция <em>Z</em>, если <em>у</em>
+изменится на 1% при <em>х=const.</em></p>
+<p>Пример 30. Производственный процесс задан производственной функцией
+Кобба – Дугласа <img src="media/image592.png" />,
+где <em>Z</em> – выпуск продукции, <em>х</em> – затраты труда,
+<em>у</em> – объем производственных фондов. Найти частные
+эластичности.</p>
+<p>Решение. Для решения используем формулы (70)-(71).</p>
+<p><img src="media/image593.png" /></p>
+<p><img src="media/image594.png" /></p>
+<p>Экономический смысл: при изменении затрат труда, т.е. при изменении
+переменной <img src="media/image595.png" /> на 1%
+, функция <em>Z</em> (выпуск продукции) увеличится на 0,1 % , а при
+изменении объема производственных фондов <img
+src="media/image596.png" /> на 1 %, функция
+уменшится на <em>Z</em> (выпуск продукции) увеличится на 3 % .</p>
+<p>Ответ: 0,1 %; 3%.</p>
+<p><em>Метод наименьших квадратов</em></p>
+<p>Пусть в результате опыта получена таблица значений функции <img
+src="media/image597.png" /> для ряда значений
+независимой переменной <img
+src="media/image598.png" />, таблица 7:</p>
+<p>Таблица 7 – Исходные данные</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 16%" />
+<col style="width: 17%" />
+<col style="width: 19%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="media/image599.png" /></td>
+<td><img src="media/image600.png" /></td>
+<td><img src="media/image601.png" /></td>
+<td><img src="media/image602.png" /></td>
+<td>….</td>
+<td><img src="media/image603.png" /></td>
+</tr>
+<tr class="even">
+<td><img src="media/image604.png" /></td>
+<td><img src="media/image605.png" /></td>
+<td><img src="media/image606.png" /></td>
+<td><img src="media/image607.png" /></td>
+<td>…..</td>
+<td><img src="media/image608.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>Предположим, что точки <img
+src="media/image609.png" />, <img
+src="media/image610.png" />, и т.д., примерно
+располагаются на одной прямой. Это означает, что зависимость между <img
+src="media/image611.png" /> и <img
+src="media/image612.png" /> близка к линейной <img
+src="media/image613.png" />.</p>
+<p>Подберем неизвестные коэффициенты <img
+src="media/image614.png" /> и <img
+src="media/image615.png" /> так, чтобы прямая
+уравнения регрессии <img
+src="media/image616.png" /> лежала по возможности
+ближе к каждой точке из нанесенных точек.</p>
+<p>Назовем отклонением в точке <img
+src="media/image617.png" /> разность <img
+src="media/image618.png" />, где <img
+src="media/image619.png" />, а <img
+src="media/image620.png" /> - значение функции в
+точке <img src="media/image621.png" />, полученное
+из опыта.</p>
+<p>Сущность метода наименьших квадратов заключается в том, что искомую
+прямую <img src="media/image622.png" /> выбирают
+таким образом, чтобы сумма квадратов отклонений <img
+src="media/image623.png" />была бы наименьшей.</p>
+<p>Таким образом, неизвестные коэффициенты <img
+src="media/image614.png" /> и <img
+src="media/image624.png" />находят из условия, что
+сумма <img src="media/image625.png" />, имела бы
+наименьшее значение. Поскольку <img
+src="media/image626.png" /> и <img
+src="media/image627.png" /> - постоянные ( данные
+опыта), то указанная сумма есть функция параметров <img
+src="media/image628.png" /> и <img
+src="media/image629.png" />:</p>
+<p><img src="media/image630.png" />.</p>
+<p>Чтобы найти эти значения параметров <img
+src="media/image614.png" /> и <img
+src="media/image631.png" />, используют
+необходимые условия экстремума функций нескольких переменных, формула
+(72):</p>
+<p><img src="media/image632.png" /> (72)</p>
+<p>Следовательно, неизвестные <img
+src="media/image633.png" /> и <img
+src="media/image634.png" />, для которых
+осуществляется наилучшее приближение, определяются из системы уравнений
+(73):</p>
+<p><img src="media/image635.png" /> (73)</p>
+<p>Если опытные данные таковы, что при построении графика они примерно
+располагаются по квадратной параболе, то приближенная зависимость имеет
+вид <img src="media/image636.png" />.</p>
+<p>Нахождение минимума функции трех переменных сводится к решению
+системы трех уравнений (74):</p>
+<p><img src="media/image637.png" /> (74)</p>
+<p>Пример 31. Известны статистические данные, таблица 8.</p>
+<p>Таблица 8 – Исходные данные</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 33%" />
+<col style="width: 34%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Область</td>
+<td><p>Расходы на покупку продовольственных товаров в общих расходах,
+%,</p>
+<p>у</p></td>
+<td>Средненедельная заработная плата одного работающего, тыс.тенге,
+х</td>
+</tr>
+<tr class="even">
+<td>Актюбинская</td>
+<td>68,8</td>
+<td>45,1</td>
+</tr>
+<tr class="odd">
+<td>Костанайская</td>
+<td>61,2</td>
+<td>59,0</td>
+</tr>
+<tr class="even">
+<td>Северо-Казахстанская</td>
+<td>59,9</td>
+<td>57,2</td>
+</tr>
+<tr class="odd">
+<td>Карагандинская</td>
+<td>56,7</td>
+<td>61,8</td>
+</tr>
+<tr class="even">
+<td>Акмолинская</td>
+<td>55,0</td>
+<td>58,8</td>
+</tr>
+<tr class="odd">
+<td>Павлодарская</td>
+<td>54,3</td>
+<td>47,2</td>
+</tr>
+<tr class="even">
+<td>Восточно-Казахстанская</td>
+<td>49,3</td>
+<td>55,2</td>
+</tr>
+</tbody>
+</table>
+<p>Требуется для характеристики зависимости <em>у</em> от <em>х</em>
+рассчитать параметры линейной функции.</p>
+<p>Решение. Отметим входные данные на плоскости, используя возможности
+редактора Excel, рисунок 5.</p>
+<p><img src="media/image638.png"
+style="width:6.55278in;height:3.57292in" /></p>
+<p>Рисунок 5 – Изображение входных данных</p>
+<p>На рисунке 5 видно, что точки приближенно лежат на одной прямой,
+значит зависимость между <em>х</em> и <em>у</em> линейная. Составим
+расчетную таблицу 9.</p>
+<p>Таблица 9 – Расчетная таблица</p>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 17%" />
+<col style="width: 16%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 19%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td></td>
+<td>у</td>
+<td>х</td>
+<td>ух</td>
+<td>x<sup>2</sup></td>
+<td>y<sup>2</sup></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>68,8</td>
+<td>45,1</td>
+<td>3102,88</td>
+<td>2034,01</td>
+<td>4733,44</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>61,2</td>
+<td>59,0</td>
+<td>3610,8</td>
+<td>3481,00</td>
+<td>3745,44</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>59,9</td>
+<td>57,2</td>
+<td>3426,28</td>
+<td>3271,84</td>
+<td>3588,01</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>56,7</td>
+<td>61,8</td>
+<td>3504,06</td>
+<td>3819,24</td>
+<td>3214,89</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>55,0</td>
+<td>58,8</td>
+<td>3234</td>
+<td>3457,44</td>
+<td>3025,00</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>54,3</td>
+<td>47,2</td>
+<td>2562,96</td>
+<td>2227,84</td>
+<td>2948,49</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>49,3</td>
+<td>55,2</td>
+<td>2721,36</td>
+<td>3074,04</td>
+<td>2430,49</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>405,2</td>
+<td>384,3</td>
+<td>22162,34</td>
+<td>21338,41</td>
+<td>23685,76</td>
+</tr>
+</tbody>
+</table>
+<p>Подставляем в (73) полученные данные. Систему решаем, например, по
+формулам Крамера (6). Уравнение регрессии имеет вид:</p>
+<p>у =76,87 - 0,345<em>х</em>.</p>
+<p>Используя Excel совместим входные данные с прямой линией, рисунок
+6.</p>
+<p><img src="media/image639.png"
+style="width:6.61528in;height:3.46944in" /></p>
+<p>Рисунок 6 – График зависимости между <img
+src="media/image611.png" /> и <img
+src="media/image640.png" /></p>
+<p>С увеличением средненедельной заработной платы на 1 тысячу тенге доля
+расходов на покупку продовольственных товаров снижается в среднем на
+0,35 % - ных пункта.</p>
+<p>Ответ: у =76,87 - 0,345<em>х</em>.</p>
+<p><strong>Контрольные вопросы</strong></p>
+<p>1.Запишите определение функции нескольких переменных.</p>
+<p>2.Сформулируйте определение градиента функции.</p>
+<p>3. Приведите примеры функций нескольких переменных, которые
+используют в экономике.</p>
+<p>4.Сформулируйте понятие производной по направлению.</p>
+<p>5.Запишите формулу нахождения градиента функции.</p>
+<p>6.Опишите вопросы применения частных эластичности в экономике.</p>
+<p>7.Запишите формулы для вычисления частных эластичности.</p>
+<p>8.Расскажите, в чем состоит смысл метода наименьших квадратов.</p>
+<p>9. Сформулируйте методы нахождения параметров зависимостей.</p>
+<p>10.Укажите зависимости между переменными в экономике.</p>
+<p><strong>Тестовые задания</strong></p>
+<p>1. Найдите частную производную первого порядка <img
+src="media/image641.png" /> функции</p>
+<p><em>z = 2у – х<sup>2</sup> – у<sup>2</sup></em>:</p>
+<p>а) 0</p>
+<p>б) -2х</p>
+<p>в) 2 – 2х</p>
+<p>г) 2х</p>
+<p>д) 2 – 2у</p>
+<p>2. Дана функция <img
+src="media/image642.png" />. Найти <img
+src="media/image643.png" /> в точке (5;3):</p>
+<p>а) <img src="media/image644.png" />i – <img
+src="media/image645.png" />j</p>
+<p>б) <img src="media/image646.png" />i - <img
+src="media/image647.png" /><img
+src="media/image468.png" />j</p>
+<p>в) 5i - 3j</p>
+<p>г) <img src="media/image648.png" />i + <img
+src="media/image649.png" /> j</p>
+<p>д) 5i + 3j.</p>
+<p>3. ƒ (х ; у) = х<sup>2</sup> + у<sup>2</sup> . Найти <img
+src="media/image650.png" />:</p>
+<p>а) 5</p>
+<p>б) 10</p>
+<p>в) 6</p>
+<p>г) 4</p>
+<p>д) 2</p>
+<p>4. Найти частные производные функции <img
+src="media/image651.png" />:</p>
+<p>а) <img src="media/image652.png" /> <img
+src="media/image653.png" /></p>
+<p>б) <img src="media/image654.png" /> <img
+src="media/image655.png" /></p>
+<p>в) <img src="media/image656.png" /> <img
+src="media/image657.png" /></p>
+<p>г) <img src="media/image658.png" /> <img
+src="media/image659.png" /></p>
+<p>д) <img src="media/image660.png" /> <img
+src="media/image661.png" />.</p>
+<p>5. Найдите grad (x<sup>2</sup> + 2xy – y<sup>2</sup>) в точке М
+(2;1):</p>
+<p>а) <img src="media/image662.png" /></p>
+<p>б) <img src="media/image663.png" /></p>
+<p>в) 6<img src="media/image664.png" /></p>
+<p>г) <img src="media/image665.png" /></p>
+<p>д) <img src="media/image666.png" /></p>
+<p>6. Найти <img src="media/image667.png" />
+функции <img src="media/image668.png" />:</p>
+<p>а) <em>e <sup>x sin y - 1</sup></em> <em><sup>.</sup> x</em></p>
+<p>б) <em>e <sup>x sin y </sup></em> <em><sup>.</sup> x sin y</em></p>
+<p>в) <em>e <sup>x sin y </sup></em> <em><sup>.</sup> sin x</em></p>
+<p>г) <em>e <sup>x sin y </sup></em> <em><sup>.</sup> sin y</em></p>
+<p>д) <em>e <sup>x sin y + 1 </sup></em> <em><sup>.</sup> sin y</em>
+.</p>
+<p>7. Найти область определения функции z = ln (x – y):</p>
+<p>а) Полуплоскость, лежащая выше прямой у = х, не включая прямую</p>
+<p>б) Полуплоскость, лежащая ниже прямой у = х, не включая прямую</p>
+<p>в) Плоскость ХОУ</p>
+<p>г) Прямая у = х</p>
+<p>д) Полуплоскость, лежащая выше прямой у = - х, включая прямую.</p>
+<p>8.Одна из координат градиента функции
+u=2х<sup>2</sup>+3у<sup>3</sup>+4z<sup>4</sup> точки М(1; -1; 0)
+равна:</p>
+<p>а) 4</p>
+<p>б) 16</p>
+<p>в) 1</p>
+<p>г) 5</p>
+<p>д)<img src="media/image669.png"
+style="height:0.22917in" /> -9</p>
+<p>9. Метод наименьших квадратов используется для оценивания:</p>
+<p>а) величины коэффициента детерминации</p>
+<p>б) параметров линейной регрессии</p>
+<p>в) величины коэффициента корреляции</p>
+<p>г) средней ошибки аппроксимации</p>
+<p>д) величины градиента.</p>
+<p>10.Одна из частных производных первого порядка функции <img
+src="media/image670.png" /> равна:</p>
+<p>а) <img src="media/image671.png" /></p>
+<p>б) <img src="media/image672.png" /></p>
+<p>в) <img src="media/image673.png" /></p>
+<p>г) <img src="media/image674.png" /></p>
+<p>д) <img src="media/image675.png" /></p>
+<p>11. Проанализируйте, градиент функции <em>Z = f(х;у)</em> – это:</p>
+<p>а) число, равное <img
+src="media/image676.png" /></p>
+<p>б) число, равное <img
+src="media/image677.png" /></p>
+<p>в) наибольшая скорость возрастания функции в данной точке</p>
+<p>г) вектор, в направлении которого функция имеет наибольшую скорость
+роста</p>
+<p>д) число, равное <img
+src="media/image678.png" /></p>
+<p>12. Укажите определение частной производной функции <em>f(х;у)</em>
+по переменной у:</p>
+<p>а) <img src="media/image679.png" /></p>
+<p>б) <img src="media/image680.png" /></p>
+<p>в) <img src="media/image681.png" /></p>
+<p>г) <img src="media/image682.png" /></p>
+<p>д) <img src="media/image683.png" /></p>
+<p>13. Найдите линии уровня функции Z = 4 - х<sup>2</sup> -
+у<sup>2</sup>:</p>
+<p>а) 4 + х<sup>2</sup> + у<sup>2</sup> = 0</p>
+<p>б) х<sup>2</sup> - у<sup>2</sup> = 4</p>
+<p>в) 4 - х<sup>2</sup> - у<sup>2</sup> = С</p>
+<p>г) 4 - х<sup>2</sup> = С</p>
+<p>д) х<sup>2</sup> - у<sup>2</sup> = -4.</p>
+<p>14. Укажите по какой формуле определяются частные эластичности
+функции <img src="media/image542.png" />:</p>
+<p>а) <img src="media/image684.png" />, <img
+src="media/image685.png" /></p>
+<p>б) <img src="media/image686.png" />, <img
+src="media/image687.png" /></p>
+<p>в) <img src="media/image688.png" />, <img
+src="media/image689.png" /></p>
+<p>г) <img src="media/image690.png" />, <img
+src="media/image691.png" /></p>
+<p>д) <img src="media/image692.png" />, <img
+src="media/image693.png" />.</p>
+<p>15. Найдите частную эластичности затрат труда, если производственный
+процесс задан функцией Кобба – Дугласа <img
+src="media/image694.png" />:</p>
+<p>а) 16</p>
+<p>б) 0,9</p>
+<p>в) 18</p>
+<p>г) 4</p>
+<p>д) 0,4.</p>
+<p><strong>Контрольные задания</strong></p>
+<p>Задание 1. Найти частные производные функции:</p>
+<p>а) <img src="media/image695.png" /> б) <img
+src="media/image696.png" /> в) <img
+src="media/image697.png" /> г) <img
+src="media/image698.png" />.</p>
+<p>Задание 2. Найти производную функции <img
+src="media/image699.png" /> в точке А(1;2) в
+направлении, идущем от этой точке к точке В(3;2).</p>
+<p>Задание 3. Найти градиент функции <img
+src="media/image700.png" /> в точке А(2;3).</p>
+<p>Задание 4. Производственный процесс задан производственной функцией
+Кобба – Дугласа <img src="media/image701.png" />,
+где <em>Z</em> – выпуск продукции, <em>х</em> – затраты труда,
+<em>у</em> – объем производственных фондов. Найти частные эластичности.
+Сформулировать экономический смысл.</p>
+<p>Задание 5. Высота конуса <img
+src="media/image702.png" />см, радиус основания
+<img src="media/image703.png" /> см. Как изменится
+объем конуса при увеличении высоты на 2 мм и уменьшении радиуса
+основании на 2 мм ?</p>
+<p>Задание 6. Найти <img
+src="media/image704.png" />, если <img
+src="media/image705.png" /></p>
+<p>Задание 7. Компания, занимающаяся продажей бытовой техники,
+установила на холодильники определенной модели цену, дифференцированную
+по областям РК. В таблице 10 представлены цены в различных областях и
+соответствующее им число продаж. Необходимо, используя метод наименьших
+квадрато, определить параметры уравнения линейной регрессии, дать
+графическое и экономическое истолкование.</p>
+<p>Таблица 10 – Исходные данные</p>
+<table>
+<colgroup>
+<col style="width: 31%" />
+<col style="width: 33%" />
+<col style="width: 34%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Область</td>
+<td><p>Число продаж, шт.</p>
+<p>у</p></td>
+<td><p>Цена, усл.ед.</p>
+<p>х</p></td>
+</tr>
+<tr class="even">
+<td>Актюбинская</td>
+<td>420</td>
+<td>5,5</td>
+</tr>
+<tr class="odd">
+<td>Костанайская</td>
+<td>380</td>
+<td>6,0</td>
+</tr>
+<tr class="even">
+<td>Северо-Казахстанская</td>
+<td>350</td>
+<td>6,5</td>
+</tr>
+<tr class="odd">
+<td>Карагандинская</td>
+<td>400</td>
+<td>6,0</td>
+</tr>
+<tr class="even">
+<td>Акмолинская</td>
+<td>440</td>
+<td>5,0</td>
+</tr>
+<tr class="odd">
+<td>Павлодарская</td>
+<td>380</td>
+<td>5,6</td>
+</tr>
+<tr class="even">
+<td>Восточно-Казахстанская</td>
+<td>450</td>
+<td>4,5</td>
+</tr>
+<tr class="odd">
+<td>Алматинская</td>
+<td>420</td>
+<td>5,0</td>
+</tr>
+</tbody>
+</table>
+<p>Задание 8. Написать уравнение касательной и нормали к параболоиду
+<img src="media/image706.png" /> в точке <img
+src="media/image707.png" />.</p>
+<p>Задание 9. Найти область определения функции <img
+src="media/image708.png" />.</p>
+<p>Задание 10. Поток пассажиров <img
+src="media/image709.png" />выражается функцией
+<img src="media/image710.png" />, где <img
+src="media/image711.png" />- число жителей, <img
+src="media/image712.png" />- расстояние между
+городами. Найти частные производные и пояснить их смысл.</p></div>
+    <div class="section-content" id="sec-s5"><p><strong>5 Элементы теории вероятностей</strong></p>
+<p><strong>5.1 Основные понятия теории вероятностей</strong></p>
+<p>Под испытанием (опытом) понимается выполнение определенного комплекса
+условий, в которых наблюдается то или иное явление.</p>
+<p>Событием называется результат испытания. Например, испытание –
+заседание Национального банка по вопросу базовой ставки, а событие
+-повышение базовой ставки Национальным банком.</p>
+<p>События обозначают: А, В, С… .</p>
+<p>Событие называется достоверным, если в результате испытания оно
+обязательно должно произойти, какой бы комплекс условий не был бы
+наложен. Например, если все расходы учтены, то чистая прибыль равна
+доходы минус расходы.</p>
+<p>Событие называется невозможным, если в результате испытаний оно не
+произойдет, какой бы комплекс условий не был бы наложен. Например,
+валюта баланса не сходится при корректно составленной отчетности.</p>
+<p>Случайное событие – это событие, которое может произойти или не
+произойти при комплексе условий. Например, по итогам квартала
+организация получит прибыль - это случайное событие, так как зависит от
+доходов и расходов, т.е., может быть, а может и нет.</p>
+<p>События называются несовместными, если наступление одного из них
+исключает наступление любого другого. Например, по итогам месяца
+компания получила прибыль и по итогам месяца компания получила убыток,
+эти события не могут произойди одновременно.</p>
+<p>В противном случае события называются совместными. Например, компания
+получила прибыль и компания своевременно уплатила налоги, эти события
+могут происходить одновременно.</p>
+<p>Несколько событий образуют полную группу, если они попарно
+несовместны. Это означает, что в результате испытания обязательно должно
+произойти одно и только одно из этих событий. Например, по итогам
+месяца, компания получила прибыль (А), компания получила убыток (В),
+финансовый результат равен нулю (С), эти три события образуют полную
+группу, так как одно из них обязательно произойдет.</p>
+<p>Два события называются противоположными, если в данном испытании они
+являются несовместными и одно из них непременно происходит. Например,
+экономический рост и экономический спад, увеличение безработицы и
+снижение безработицы, инфляция ускоряется и инфляция замедляется.</p>
+<p>Пример 32. Получение студентом по одной дисциплине оценок «отлично»,
+«хорошо», «удовлетворительно» - события несовместные, а получение тех же
+оценок на экзаменах по трем дисциплинам - события - совместные.</p>
+<p>Пример 33. В партии все изделия стандартные, то извлечение
+нестандартного изделия - событие невозможное, а извлечение при тех же
+условиях стандартной детали - достоверное событие.</p>
+<p>Пример 34. Стрелок произвёл выстрел по цели. Обязательно произойдёт
+одно из двух событий: попадание, промах. Эти два несовместных события
+образуют полную группу.</p>
+<p>При решении задач комбинаторики используют следующие правила.</p>
+<p>Правило суммы: Если некоторый объект А может быть выбран из
+совокупности объектов m способами, а другой объект В может быть выбран n
+способами, то выбрать либо А, либо В можно n+m способами.</p>
+<p>Правило произведения: Если объект А можно выбрать из совокупности
+объектов m способами и после каждого такого выбора объекта В можно
+выбрать n способами, то пара объектов(АВ) в указанном порядке может быть
+выбрана <img src="media/image713.png" />
+способами.</p>
+<p>В комбинаторике рассматриваются виды выборок – перестановки,
+размещения, сочетания.</p>
+<p>Перестановками называются комбинации, состоящие из одних и тех же
+элементов и отличающиеся одна от другой только порядком расположения
+элементов, формула (75):</p>
+<p>P<sub>n</sub> = n! (75)</p>
+<p>Размещениями из n элементов по m называются комбинации из n элементов
+по m, которые отличаются либо составом элементов, либо порядком их
+размещения, формула (76):</p>
+<p><img src="media/image714.png" />. (76)</p>
+<p>Сочетаниями из n элементов по m называются комбинации из n элементов
+по m, отличающиеся друг от друга только по составу элементов, формула
+(77):</p>
+<p><img src="media/image715.png" />. (77)</p>
+<p>Пример 35. Необходимо выбрать 4 из 10 имеющихся книг. Сколькими
+способами можно это сделать?</p>
+<p>Решение. Порядок выбора книг роли не играет. Здесь важен только их
+состав, значит, используя (77):</p>
+<p><img src="media/image716.png" />.</p>
+<p>Ответ: 210.</p>
+<p>Вероятностью события А называется отношение числа благоприятствующих
+данному событию исходов к общему числу всех равновозможных несовместных
+элементарных исходов, образующих полную группу, формула (78):</p>
+<p><img src="media/image717.png" />. (78)</p>
+<p><em>Свойства вероятностей</em></p>
+<p>1.Вероятность случайного события <img
+src="media/image718.png" />.</p>
+<p>2.Вероятность достоверного события равна единице.</p>
+<p>3.Вероятность невозможного события равна нулю.</p>
+<p>Пример 36. Набирая номер телефона, абонент забыл одну цифру и набрал
+её на удачу. Найти вероятность того, что набрана нужная цифра.</p>
+<p>Решение. Обозначим через А событие - набрана нужная цифра. Абонент
+мог набрать любую из 10 цифр, значит n равно 10. Благоприятствует
+событию А лишь один исход m=1. Имеем по формуле (78):</p>
+<p>P(А)=<img src="media/image719.png" />.</p>
+<p>Ответ: <img src="media/image719.png" />.</p>
+<p>Пример 37. Из 30 студентов 10 имеют спортивные разряды. Какова
+вероятность того, что выбранные наудачу 3 студента –разрядники?</p>
+<p>Решение. Пусть событие А - 3 выбранных наудачу студента – разрядники.
+Общее число случаев выбора 3 студентов из 30 равно <img
+src="media/image720.png" />, так как комбинации из
+30 студентов по 3 представляют собой сочетания, они отличаются только
+составом студентов. Точно также число случаев, благоприятствующих
+событию А равно <img src="media/image721.png" />
+Итак, используя формулы (77) и (78):</p>
+<p><img src="media/image722.png" /></p>
+<p>Ответ: 0,03.</p>
+<p>Геометрическая вероятность – вероятность попадания точки в область
+(отрезок, часть плоскости, часть тела и т.д.). Пусть, например, на
+плоскости имеется некоторая область G и в ней содержится другая область
+g. Требуется найти вероятность того, что точка, взятая в области G
+попадет в область g. При этом выражению «точка, взятая наудачу в области
+G» придается следующий смысл: эта точка может попасть в любую точку
+области G. Вероятность попадания точки в какую-либо часть области G
+пропорционально мере (mes) этой части (длине, площади, объему и т.д.) и
+не зависит от ее расположения и формы, формула (79):</p>
+<p><img src="media/image723.png" />. (79)</p>
+<p>Пример 38. В квадрат вписан круг, радиуса R. Найти вероятность того,
+что точка, брошенная в квадрат, так что любое ее положение в квадрате –
+равновозможное, окажется внутри.</p>
+<p>Решение. Событие А – попадание точки в квадрат, тогда по формуле
+(79):</p>
+<p><img src="media/image724.png" /></p>
+<p>Ответ: 0,785.</p>
+<p><em>Действия над событиями</em></p>
+<p>Теорема сложения вероятностей несовместных событий. Вероятность
+появления одного из двух несовместных событий равна сумме их
+вероятностей, формула (80):</p>
+<p>Р(А+В)=Р(А)+Р(В). (80)</p>
+<p>Следствие 1. Сумма вероятностей противоположных событий равна
+единице, формула (81):</p>
+<p><img src="media/image725.png" />. (81)</p>
+<p>Если обозначить Р(А) = <em>р</em>; <img
+src="media/image726.png" />, то имеет место
+формула (82):</p>
+<p><em>р</em> +<em>q</em>=1. (82)</p>
+<p>Следствие 2. Если А<sub>1</sub>, А<sub>2</sub>…., А<sub>n</sub>
+образуют полную группу, то имеет место формула (83):</p>
+<p>Р(А<sub>1</sub>+А<sub>2</sub>…+А<sub>n</sub>) =Р(А<sub>1</sub>) +
+Р(А<sub>2</sub>) +…+ Р(А<sub>n</sub>) = 1. (83)</p>
+<p>Пример 39. Для отправки груза со склада может быть выделена одна из
+двух машин различного вида. Вероятности выделения каждой машины 0,2 и
+0,4 соответственно. Найти вероятность того, что к складу будет подана
+хотя бы одна из этих машин.</p>
+<p>Решение. Событие А - вероятность выделения первой машины, событие В -
+вероятность выделения второй машины. Тогда по условию задачи</p>
+<p>Р(А)=0,2, Р(В)=0,4.</p>
+<p>Так как события А и В несовместны, то по формуле (80):</p>
+<p>Р(А+В)=Р(А)+Р(В)= 0,2+0,4=0,6.</p>
+<p>Ответ: 0,6.</p>
+<p>Теорема сложения вероятностей совместных событий. Вероятность
+появления хотя бы одного из двух совместных событий равна сумме
+вероятностей этих событий без вероятности их совместного появления,
+формула (84):</p>
+<p><img src="media/image727.png" />. (84)</p>
+<p>Вероятность события А, найденная при условии, что событие В уже
+произошло, называется условной вероятностью. Обозначается Р<sub>в</sub>
+(А).</p>
+<p>Теорема. Вероятность совместного появления двух событий равна
+произведению вероятности одного из них на условную вероятность другого,
+вычисленную в предположении, что первое событие произошло, формула
+(85):</p>
+<p>Р(АВ)=Р(А)Р<sub>a</sub>(В). (85)</p>
+<p>Если события А и В независимы, то имеет место формула (86):</p>
+<p>Р(АВ)=Р(А)Р(В). (86)</p>
+<p>Пример 40. На склад поступило 35 холодильников. Пять из них с
+дефектами, но неизвестно – какие. Найти вероятность того, что два взятых
+наугад холодильника будут с дефектами.</p>
+<p>Решение. Событие А - вероятность того, что первый выбранный
+холодильник будут с дефектами, событие В - вероятность того, что второй
+выбранный холодильник будут с дефектами. По формуле (78):</p>
+<p>Р(А)=<img src="media/image728.png" />.</p>
+<p>Если первый выбранный холодильник оказался с дефектами, условная
+вероятность того, что и второй будет с дефектом, определяется на основе
+соотношения Р<sub>a</sub>(В)=<img
+src="media/image729.png" />. Искомая вероятность,
+по формуле (86) равна:</p>
+<p>Р(АВ)=Р(А) · Р<sub>a</sub>(В) = <img
+src="media/image730.png" /> = 0,02.</p>
+<p>Ответ: 0,02.</p>
+<p><em>Формула полной вероятности</em></p>
+<p>Теорема. Если событие А может произойти после одного из событий
+В<sub>i</sub>(i=1,¯n) (гипотез), образующих полную группу, то для
+определения вероятности этого события А может быть использована формула
+полной вероятности (сумма произведений вероятностей гипотез на условные
+вероятности события А, соответствующие этим гипотезам), формула
+(87):</p>
+<p>Р(А) =Р(В<sub>1</sub>) Р<sub>В1</sub> (А) +…+ Р(В<sub>n</sub>)
+Р<sub>Вn</sub> (А) = <img
+src="media/image731.png" />Р(В<sub>i</sub>)
+Р<sub>Bi</sub> (А). (87)</p>
+<p>Пример 41. Имеются три партии радиоламп, насчитывающих соответственно
+20, 30 и 50 штук. Вероятности того, что радиолампа проработает заданное
+время, равны соответственно для этих партий 0,7, 0,8 и 0,9. Какова
+вероятность того, что наудачу выбранная лампа из ста данных проработает
+заданное время.</p>
+<p>Решение. Событие А - извлеченная лампа проработает заданное
+время.</p>
+<p>Гипотезы: В<sub>1</sub>-выбранная лампа принадлежит первой
+партии,</p>
+<p>В<sub>2</sub>-выбранная лампа принадлежит второй партии,</p>
+<p>В<sub>3</sub>-выбранная лампа принадлежит третьей партии.</p>
+<p>Применяя классическое определение вероятности, по формуле (78)
+имеем:</p>
+<p><img src="media/image732.png" />, <img
+src="media/image733.png" />, <img
+src="media/image734.png" />.</p>
+<p>По условию задачи</p>
+<p><img src="media/image735.png" />,<img
+src="media/image736.png" />,<img
+src="media/image737.png" />.</p>
+<p>По формуле полной вероятности (87) находим вероятность события А:</p>
+<p><img src="media/image738.png" /><img
+src="media/image739.png" /></p>
+<p>Ответ: 0,83.</p>
+<p>Пусть требуется переоценить вероятности гипотез, что событие А уже
+произошло Р(АВ<sub>i</sub>)=Р(А)Р<sub>А</sub>(В<sub>i</sub>), тогда
+имеет место формула (88):</p>
+<p>Р<sub>А</sub>(В<sub>i</sub>)=<img
+src="media/image740.png" /><sub>.</sub> (88)</p>
+<p>Формула (88) - формула Байеса.</p>
+<p>Пример 42. В условие примера 41 внесем изменение: считается</p>
+<p>известным, что наудачу выбранная лампа проработает заданное время.
+Какова вероятность того, что эта радиолампа принадлежит третьей
+партии.</p>
+<p>Решение<strong>.</strong> Событие А уже произошло.</p>
+<p>Гипотезы: В<sub>1</sub>-выбранная лампа принадлежит первой
+партии,</p>
+<p>В<sub>2</sub>-выбранная лампа принадлежит второй партии,</p>
+<p>В<sub>3</sub>-выбранная лампа принадлежит третьей партии.</p>
+<p>Применяя классическое определение вероятности, имеем</p>
+<p>Вероятность вычисляем по формуле (88):</p>
+<p><img src="media/image741.png" /></p>
+<p>Ответ: 0,54.</p>
+<p><em>Повторение испытаний</em></p>
+<p>Производится <em>n</em> независимых испытаний, в каждом испытании
+вероятность появления события А постоянна и равна <em>р</em>, то есть
+Р(А) = р.</p>
+<p>Найти вероятность того, что в <em>n</em> независимых испытаниях
+событие А появится ровно <em>m</em> раз, q=1-p, формула (89):</p>
+<p><img src="media/image742.png" />. (89)</p>
+<p>Пример 43. Вероятность выигрыша по одному билету денежно- вещевой
+лотереи равна 0,2. Найти вероятность того, что из шести приобретенных
+билетов окажутся выигрышными ровно два билета.</p>
+<p>Решение. Используем формулу Бернулли, где р=0,2, q=1-р=0,8, n=6, m=2,
+поэтому, по формуле (89):</p>
+<p><img src="media/image743.png" /></p>
+<p>Ответ: 0,246.</p>
+<p>Число <img src="media/image744.png" />
+наступления события А в <em>n</em> независимых испытаниях называется
+наивероятнейшим, если вероятность осуществления этого события <img
+src="media/image745.png" />по крайней мере не
+меньше других вероятностей <img
+src="media/image746.png" />, формула (90):</p>
+<p><img src="media/image747.png" />. (90)</p>
+<p>Теорема Пуассона. Если вероятность <em>р</em> наступления события А в
+каждом из <em>n</em> испытаний стремится к нулю при неограниченном
+увеличении числа испытаний, причем произведение <img
+src="media/image748.png" /> таково, что <img
+src="media/image749.png" />, то вероятность того,
+что в <em>n</em> независимых испытаниях событие А появится ровно
+<em>m</em> раз, вычисляется с помощью предельного соотношения, формула
+(91):</p>
+<p><img src="media/image750.png" />. (91)</p>
+<p>Пример 44. С базы в магазин отправлено 4000 тщательно упакованных
+доброкачественных изделий. Вероятность того, что изделие повредится в
+пути, равна 0,0005. Найти вероятность того, что в магазин прибудут 3
+испорченных изделия.</p>
+<p>Решение. Вероятность р = 0,0005 повреждения изделия сравнительна
+мала, n=4000 – велика и =np=2&lt;10, то по формуле Пуассона (91):</p>
+<p><img src="media/image751.png" /></p>
+<p>Ответ: 0,1804.</p>
+<p>Теорема (локальная теорема Лапласа). Если вероятность Р наступления
+события А в каждом испытании постоянна и отлична от 0 и 1, то имеет
+место формула (92):</p>
+<p><img src="media/image752.png" />, (92)</p>
+<p>где <img src="media/image753.png" />находится
+по формуле (93):</p>
+<p><img src="media/image754.png" />, (93)</p>
+<p>где аргумент находится по формуле (94):</p>
+<p><img src="media/image755.png" />. (94)</p>
+<p>Функция <img
+src="media/image753.png" />табуирована, отметим ее
+свойства:</p>
+<p>1.<img src="media/image756.png" />четная
+функция <img src="media/image757.png" />.</p>
+<p>2.Функция монотонно убывает, причем <img
+src="media/image758.png" />. Фактически при <img
+src="media/image759.png" /> <img
+src="media/image760.png" />.</p>
+<p>Теорему Лапласа используют при <img
+src="media/image761.png" />.</p>
+<p>Теорема (интегральная теорема Муавра-Лапласа). Если вероятность
+<em>р</em> наступления события А в каждом испытании постоянна и отлична
+от 0 или 1, то вероятность того, что число <em>m</em> наступления
+события А в <em>n</em> испытаниях будет заключено в пределах от <img
+src="media/image762.png" /> до <img
+src="media/image763.png" /> <img
+src="media/image764.png" /><img
+src="media/image765.png" />вычисляется по формуле
+(95):</p>
+<p><img src="media/image766.png" />, (95)</p>
+<p>где <img src="media/image767.png" />- функция
+Лапласа, табулирована, находится по формуле (96):</p>
+<p><img src="media/image768.png" />, (96)</p>
+<p>где аргументы находятся по формулам (97)-(98):</p>
+<p><img src="media/image769.png" /> (97)</p>
+<p><img src="media/image770.png" />. (98)</p>
+<p><em>Свойства функции Лапласа</em></p>
+<ol type="1">
+<li><p>Функция Ф(х) нечетная: Ф(-х) = - Ф(х).</p></li>
+<li><p>Функция монотонно возрастающая: <img
+src="media/image771.png" /> при <img
+src="media/image772.png" /><img
+src="media/image773.png" />.</p></li>
+</ol>
+<p>Пример 45. Вероятность получения с конвейера изделия первого
+сорта</p>
+<p>равна 0,9. Какова вероятность того, что из взятых на проверку 600
+изделий будут первого сорта: а) 530, б) от 530 до 532.</p>
+<p>Решение. а) По условию задачи n=600, m=530, р=0,9, q=0,1. По формуле
+(94):</p>
+<p><img src="media/image774.png" /></p>
+<p>φ(-1,36)= φ(1,36)=0,1582.</p>
+<p>Используя формулу (92):</p>
+<p><img src="media/image775.png" /></p>
+<p>б) По формулам (97) - (98):</p>
+<p><img src="media/image776.png" />, <img
+src="media/image777.png" />.</p>
+<p>Искомая вероятность по формуле (85):</p>
+<p><img src="media/image778.png" /></p>
+<p><img src="media/image779.png" /></p>
+<p>Ответ: а) 0,021 б) 0,05.</p>
+<p><strong>5.2 Случайные величины. Числовые характеристики случайных
+величин</strong></p>
+<p>Под случайной величиной понимают такую переменную величину, которая в
+результате испытания в зависимости от случая принимает одно из
+возможного множества значений. Например, дневная выручка
+магазина<strong>,</strong> она является случайной, потому что заранее
+точно неизвестно, сколько денег магазин заработает за день: это зависит
+от количества покупателей, среднего чека, погоды, спроса и т.д.</p>
+<p>Обозначают случайные величины X, У, Z…</p>
+<p>Случайные величины бывают дискретными и непрерывными.</p>
+<p>Дискретной случайной величиной называется такая случайная величина,
+которая принимает отдельные изолированные значения. Значения могут быть
+конечными или бесконечными, но счетными (можно посчитать). Например:</p>
+<p>- число проданных единиц товара в магазине за день;</p>
+<p>- число клиентов, пришедших в банк за день;</p>
+<p>- число сделок на фондовом рынке за день.</p>
+<p>Непрерывная случая величина – это величина, которая принимает любое
+значение из некоторого конечного или бесконечного интервала.</p>
+<p>Например:</p>
+<p>- время обслуживания клиента - время, которое сотрудник банка тратит
+на оформление кредита: 12,3 минуты, 12,31 минуты и т.д.;</p>
+<p><strong>-</strong> ставка процента по кредиту или депозиту, может
+изменяться непрерывно, например, 7,125 % годовых.</p>
+<p><strong>-</strong> цена акции в течение дня, цена может принимать
+любое значение в пределах определённого диапазона (например, 145,23 у.е.
+или 145,231 у.е.).</p>
+<p>Функция распределения вычисляется по формуле (99):</p>
+<p><img src="media/image780.png" />. (99)</p>
+<p><em>Свойства функции распределения</em></p>
+<ol type="1">
+<li><p><img
+src="media/image781.png" />неотрицательная
+функция, т.е. <img
+src="media/image782.png" />.</p></li>
+<li><p><img src="media/image783.png" />
+неубывающая функция. Если <img
+src="media/image784.png" />, то <img
+src="media/image785.png" />.</p></li>
+</ol>
+<p>3. Если все значения случайной величины сосредоточены на промежутке
+[а,b], то при <img src="media/image786.png" />
+<img src="media/image787.png" />, при <img
+src="media/image788.png" /> <img
+src="media/image789.png" />.</p>
+<p>Законом распределения случайной величины называется любое
+соотношение, устанавливающее связь между возможными значениями случайной
+величины и соответствующими им вероятностями.</p>
+<p>Ряд распределения можно задать в виде таблицы, таблица 11.</p>
+<p>Таблица 11 –Закон распределения</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 23%" />
+<col style="width: 20%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="media/image790.png" /></td>
+<td><img src="media/image791.png" /></td>
+<td><img src="media/image792.png" /></td>
+<td>…</td>
+<td><img src="media/image793.png" /></td>
+</tr>
+<tr class="even">
+<td><img src="media/image794.png" /></td>
+<td><img src="media/image795.png" /></td>
+<td><img src="media/image796.png" /></td>
+<td>…</td>
+<td><img src="media/image797.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>Если случайная величина принимает бесконечное множество значений, то
+имеет место формула (100):</p>
+<p><img src="media/image798.png" />. (100)</p>
+<p><em>Числовые характеристики дискретной случайной величины</em></p>
+<p>Математическим ожиданием дискретной случайной величины называется
+сумма произведений значений на их вероятности, формула (101):</p>
+<p><img src="media/image799.png" />. (101)</p>
+<p>Свойства математического ожидания</p>
+<ol type="1">
+<li><p><img src="media/image800.png" /> если <img
+src="media/image801.png" />.</p></li>
+<li><p><img src="media/image802.png" />.</p></li>
+<li><p><img src="media/image803.png" />.</p></li>
+<li><p><img src="media/image804.png" /></p></li>
+</ol>
+<p>Пример 46. Случайная величина задана рядом распределения, таблица
+12.</p>
+<p>Таблица 12 – Ряд распределения</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 20%" />
+<col style="width: 21%" />
+<col style="width: 20%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>х<sub>i</sub></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Р<sub>i</sub></td>
+<td>P<sub>1</sub></td>
+<td>0,066</td>
+<td>0,337</td>
+<td>0,593</td>
+</tr>
+</tbody>
+</table>
+<p>Найдите P<sub>1</sub> и математическое ожидание М(х).</p>
+<p>Решение. По формуле (100):</p>
+<p>Р<sub>1</sub>=1-(0,066+0,337+0,593)=0,004.</p>
+<p>Математическое ожидание найдем по формуле (101):</p>
+<p>М(Х)=00,004+10,066+20,337+30,593=2,519.</p>
+<p>Ответ: Р<sub>1</sub>=0,004, М (Х) = 2,519.</p>
+<p>Дисперсией случайной величины называется математическое ожидание
+квадрата отклонения случайной величины от ее математического ожидания,
+формулы (102) – (103):</p>
+<p><img src="media/image805.png" />, (102)</p>
+<p><img src="media/image806.png" />. (103)</p>
+<p>Средним квадратическим отклонением называется арифметический корень
+из дисперсии, формула (104):</p>
+<p><img src="media/image807.png" />. (104)</p>
+<p>Пример 47. Случайная величина задана рядом распределения, таблица
+13.</p>
+<p>Таблица 13 – Ряд распределения</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 19%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 19%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>х<sub>i</sub></td>
+<td>2</td>
+<td>5</td>
+<td>8</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>р</td>
+<td>0,1</td>
+<td>0,4</td>
+<td>0,3</td>
+<td>0,2</td>
+</tr>
+</tbody>
+</table>
+<p>Найти D(x), <img
+src="media/image808.png" />.</p>
+<p>Решение. Математическое ожидание найдем по формуле (101):</p>
+<p>М(Х)=2·0,1+5·0,4+8·0,3+9·0,2=6,4.</p>
+<p>Вычислим:</p>
+<p>М(Х<sup>2</sup>)=4·0,1+25·0,4+64·0,3+81·0,2=45,8.</p>
+<p>Тогда</p>
+<p>D(Х)=45,8-6,4<sup>2</sup>=4,84.</p>
+<p>Среднее квадратическое отклонение находим по формуле (104):</p>
+<p><img src="media/image809.png" /><img
+src="media/image810.png" /></p>
+<p>Ответ: D(Х)=4,84, <img
+src="media/image809.png" />=2,2.</p>
+<p>Рассмотрим некоторую непрерывно распределенную случайную величину ξ,
+согласно (99) ее функция распределения имеет вид:</p>
+<p>F(x)=p(ξ&lt;x)=<img
+src="media/image811.png" /></p>
+<p>Функцию, формула (105):</p>
+<h4 id="section"> <img src="media/image812.png" />
+(105)</h4>
+<p>принято называть плотностью распределения вероятностей или короче –
+плотностью вероятности.</p>
+<p>Плотность распределения показывает, где сосредоточены экономические
+значения и насколько часто они встречаются.</p>
+<p>Например - процентная ставка, пусть X — ставка по кредиту, <img
+src="media/image813.png" />-концентрация
+предложений банков около 12 %, позволяет понять, какие ставки доминируют
+на рынке<strong>.</strong></p>
+<p>Вероятность попадания случайной величины в интервал [<img
+src="media/image814.png" /> равна приращению
+функции распределения на этом интервале, формула (106):</p>
+<p><img src="media/image815.png" />. (106)</p>
+<p><em>Свойства плотности вероятностей</em></p>
+<p>1.Плотность вероятностей – неотрицательная функция. Это следует из
+того, что функция распределения – неубывающая, и поэтому её производная
+– плотность вероятности больше или равна 0.</p>
+<p>2.Вероятность попадания случайной величины в интервал [<img
+src="media/image816.png" /> равна интегралу от
+плотности вероятности по этому<br />
+интервалу, формула (107):</p>
+<p><img src="media/image817.png" />. (107)</p>
+<p>3.Определенный интеграл от плотности вероятности по всей числовой оси
+равен единице, формула (108):</p>
+<p><img src="media/image818.png" /> (108)</p>
+<p>Пример 48. Функция распределения имеет вид</p>
+<p><img src="media/image819.png" /></p>
+<p>Найти плотность вероятности случайной величины и построить ее
+график.</p>
+<p>Решение. По формуле (105):</p>
+<p><img src="media/image820.png" />.</p>
+<p>На рисунке 7 построен график плотности вероятностей.</p>
+<p><img src="media/image821.png"
+style="width:2.78056in;height:2.67778in" /></p>
+<p>Рисунок 7 – График плотности вероятностей</p>
+<p><em>Числовые характеристики непрерывной случайной величины</em></p>
+<p>Математическим ожиданием непрерывной случайной величины называется
+интеграл, формула (109):</p>
+<p><img src="media/image822.png" />. (109)</p>
+<p><em>Свойства математического ожидания</em></p>
+<p>1.<img src="media/image800.png" /> если <img
+src="media/image823.png" />.</p>
+<p>2.<img src="media/image824.png" />.</p>
+<p>3.<img src="media/image803.png" />.</p>
+<p>4.<img src="media/image825.png" />.</p>
+<p>Дисперсией случайной величины ξ математическое ожидание квадрата
+отклонения случайной величины от её математического ожидания, формула
+(110):</p>
+<blockquote>
+<p><img src="media/image826.png" />. (110)</p>
+</blockquote>
+<p>Для вычисления дисперсии часто оказывается полезной формула
+(111):</p>
+<p><img src="media/image827.png" />. (111)</p>
+<p><em>Свойства дисперсии</em></p>
+<p>1. <img src="media/image828.png" /></p>
+<p>2.<img src="media/image829.png" />.</p>
+<p>3.<img src="media/image830.png" />.</p>
+<p>Пример 49. Годовой доход случайно выбранного налогоплательщика
+описывается случайной величиной Х с плотностью распределения:</p>
+<p><img src="media/image831.png" />.</p>
+<p>Найти:</p>
+<p>а) значение параметра с, функцию распределения годового дохода;</p>
+<p>б)средний годовой доход и среднее квадратическое отклонение годового
+дохода;</p>
+<p>в) размер годового дохода х<sub>min</sub>, не ниже которого с
+вероятностью 0,6 окажется годовой доход случайно выбранного
+налогоплательщика.</p>
+<p>Решение. а) По формуле (108):</p>
+<p><img src="media/image832.png" />.</p>
+<p>Отсюда с =3 и</p>
+<p><img src="media/image833.png" />.</p>
+<p>По формуле (105) сформируем функцию распределения годового
+дохода:</p>
+<p><img src="media/image834.png" />.</p>
+<p>б) Найдем средний годовой доход (математическое ожидание) по формуле
+(109):</p>
+<p><img src="media/image835.png" /></p>
+<p>Для нахождения среднего квадратического отклонения годового дохода
+сначала по формуле (111) найдем дисперсию, а затем используем формулу
+(104):</p>
+<p><img src="media/image836.png" /></p>
+<p><img src="media/image837.png" /></p>
+<p>в) Размер годового дохода х<sub>min</sub>, не ниже которого с
+вероятностью 0,6 окажется годовой доход случайно выбранного
+налогоплательщика равен:</p>
+<p><img src="media/image838.png" /><img
+src="media/image839.png" /></p>
+<p><img src="media/image840.png" /> <img
+src="media/image841.png" /></p>
+<p><strong>5.3 Основные распределения случайных величин</strong></p>
+<p>Биноминальное распределение. К этому распределению приводит схема
+Бернулли: пусть производится <em>n</em> независимых, однородных
+испытаний, в каждом из которых событие А может произойти с вероятностью
+<img src="media/image842.png" /> , а ему
+противоположное – с вероятностью <img
+src="media/image843.png" /> Рассмотрим теперь
+дискретную случайную величину ξ, равную числу появлений события А при n
+испытаниях. Возможными значениями ξ являются все целые числа от 0 до n,
+а вероятность того, что ξ примет значение m, определяется формулой
+Бернулли, формула (112):</p>
+<p><img src="media/image844.png" /> (112)</p>
+<p>Числовые характеристики находят по формулам (113)-(114):</p>
+<p><img src="media/image845.png" /> (113)</p>
+<p><img src="media/image846.png" /> (114)</p>
+<p>Биномиальное распределение имеет в экономике чёткий и очень
+практичный смысл, потому что оно описывает ситуации с конечным числом
+одинаковых экономических решений или событий, каждое из которых имеет
+два исхода.</p>
+<p>Например, покупка товара потребителями - используется в: маркетинге,
+прогнозе продаж, оценке эффективности рекламы; возврат кредита -
+применяется в: банковском деле, управлении рисками, расчёте резервов;
+инвестиционные проекты - важно для: диверсификации, оценки портфельных
+рисков.</p>
+<h3
+id="распределение-пуассона.-дискретная-случайная-величина-называется-распределенной-по-закону-пуассона-если-ее-возможными-значениями-являются-все-целые-неотрицательные-числа-01-а-вероятность-того-что-случайная-величина-ξ-примет-значение-m-определяется-формулой-пуассона-формула-115">
+Распределение Пуассона. Дискретная случайная величина называется
+распределенной по закону Пуассона, если ее возможными значениями
+являются все целые неотрицательные числа (0,1, …), а вероятность того,
+что случайная величина ξ примет значение m, определяется формулой
+Пуассона, формула (115):</h3>
+<p><img src="media/image847.png" /> (115)</p>
+<p>К этому закону, как уже отмечалось ранее, мы приходим к формуле</p>
+<p>Бернулли при n →<img
+src="media/image848.png" />и <em>np</em>=a.
+М(ξ)=D(ξ)=a, таким образом, математическое ожидание и дисперсия для
+этого распределения равны, то есть оно определяется одним параметром,
+что в ряде случаев является очень существенным.</p>
+<p>Закон распределения Пуассона широко применяется в экономике для
+моделирования редких, случайных событий, происходящих независимо друг от
+друга за фиксированный промежуток времени или на фиксированной
+территории.</p>
+<p>Например, финансы и страхование - количество страховых случаев за
+период; число дефолтов по кредитам; количество убытков у страховой
+компании; маркетинг и электронная коммерция - число кликов по рекламе,
+количество покупок за день, обращения пользователей к сайту; банковское
+дело - число клиентов, приходящих в отделение банка, количество заявок
+на кредиты, число операций в платёжной системе.</p>
+<p>Закон Пуассона важен для экономики, т.к.:</p>
+<p>-упрощает расчёты и прогнозы;</p>
+<p>-широко используется в моделях риска;</p>
+<p>- хорошо описывает случайные потоки;</p>
+<p>-применим при малом объёме данных.</p>
+<p>Равномерное распределение. Распределение непрерывной случайной
+величины Х называется равномерным, если плотность вероятности равна
+постоянной величине на промежутке, где случайная величина задана по
+формуле (116):</p>
+<p><img src="media/image849.png" />. (116)</p>
+<p>Равномерный закон распределения используется для анализа ошибок
+округления при проведении числовых расчетов, в ряде задач массового
+обслуживания, при статистическом моделировании наблюдений, подчиненных
+заданному распределению. Числовые характеристики вычисляют по формулам
+(117) - (118):</p>
+<blockquote>
+<p><img src="media/image850.png" /> (117)</p>
+</blockquote>
+<p><img src="media/image851.png" />. (118)</p>
+<p>Основные области применения в экономике:</p>
+<p>1.Моделирование неопределённости при отсутствии информации.
+Используется, когда: нет данных о вероятностях; все исходы считаются
+одинаково возможными.</p>
+<p>2.Теория игр и принятие решений при случайных стратегиях (смешанные
+стратегии); в моделях с симметричными игроками.</p>
+<p>Показательный закон распределения. Непрерывная случайная величина
+имеет показательный (экспоненциальный) закон распределения с параметром
+<img src="media/image852.png" />, если плотность
+вероятности имеет вид, формула (119):</p>
+<p><img src="media/image853.png" />. (119)</p>
+<p>Показательный закон распределения играет очень большую роль в теории
+массового обслуживания и теории надежности. Числовые характеристики
+вычисляют по формулам (120) - (121):</p>
+<p><img src="media/image854.png" /> (120)</p>
+<p><img src="media/image855.png" /> (121)</p>
+<p>Нормальный закон распределения. Нормальный закон распределения
+наиболее часто встречается на практике. Главная особенность, выделяющая
+его среди других законов, состоит в том, что он является предельным
+законом, к которому приближаются другие законы распределения при весьма
+часто встречающихся типичных условиях. Непрерывная случайная величина Х
+имеет нормальный закон распределения с параметрами <img
+src="media/image856.png" /> и <img
+src="media/image857.png" />, если ее плотность
+вероятностей имеет вид, формула (122):</p>
+<p><img src="media/image858.png" /> (122)</p>
+<p>где a - математическое ожидание, σ - среднее квадратическое
+отклонение.</p>
+<p>На рисунке 8 приведен график плотности вероятностей.</p>
+<p><img src="media/image859.png"
+style="width:2.81944in;height:2.1125in" /></p>
+<p>Рисунок 8 – График плотности вероятностей</p>
+<p>Вероятность попадания случайной величины в интервал (α,β) находится
+по формуле (123):</p>
+<p><img src="media/image860.png" />, (123)</p>
+<p>где</p>
+<p><img src="media/image861.png" /> - функция
+Лапласа (значение табулировано), рисунок 9.</p>
+<p><img src="media/image862.png"
+style="width:2.87431in;height:2.03125in" /></p>
+<p>Рисунок 9 – График функции распределения нормальной случайной
+величины</p>
+<p>Основные области применения в экономике:</p>
+<p>-экономическая статистика: распределение ошибок измерения; анализ
+выборочных средних; построение доверительных интервалов;</p>
+<p>-эконометрика: предположение о нормальности остатков регрессии;
+проверка статистических гипотез;</p>
+<p>- финансы: доходности активов (приближённо); оценка риска и
+волатильности; портфельная теория Марковица;</p>
+<p>- планирование и прогнозирование: прогноз спроса при стабильном
+рынке; отклонения фактических показателей от плановых; контроль
+экономических процессов.</p>
+<p>Нормальное распределение важно, так как:</p>
+<p>-удобно для аналитических расчётов;</p>
+<p>-хорошо описывает массовые явления;</p>
+<p>-лежит в основе большинства статистических методов.</p>
+<p>Пример 50. Случайная величина Х является нормально распределенной. Ее
+математическое ожидание равно 10, а среднее квадратичное отклонение
+равно двум. Найти вероятность того, что в результате испытания случайная
+величина примет значения в промежутке (9;12).</p>
+<p>Решение. По условию а=10, σ=2. Воспользуемся формулой (123):</p>
+<p><img src="media/image863.png" /></p>
+<p><img src="media/image864.png" /></p>
+<p>Ответ: 0,5328.</p>
+<p>Вероятность того, что абсолютная величина отклонения меньше
+положительного числа <img
+src="media/image865.png" /> находится по формуле
+(124):</p>
+<p><img src="media/image866.png" />. (124)</p>
+<p>В частности, при a=0 справедлива формула (125):</p>
+<p><img src="media/image867.png" /> (125)</p>
+<p>Основные числовые характеристики случайной величины, распределенной
+по нормальному закону находят по формулам (126) – (127):</p>
+<p><img src="media/image868.png" /> (126)</p>
+<p><img src="media/image869.png" /> (127)</p>
+<p>Сформулируем правило трех сигм.</p>
+<p><img src="media/image870.png" /></p>
+<p>То есть, практически достоверно то, что нормально распределенная
+величина примет значение, отличающееся от ее математического ожидания по
+модулю не более чем на 3σ, иначе говоря, практически невозможно
+появление значения, выходящего за пределы этого интервала. Последнее
+обстоятельство находит широкое применение в различных приложениях.</p>
+<p>Пример 51<strong>.</strong> Затаривание мешков с сахаром производится
+без систематических ошибок. Случайные ошибки подчинены нормальному
+закону со среднеквадратическим отклонением σ=200 г. Найти вероятность
+того, что затаривание будет проведено с ошибкой, не превосходящей по
+абсолютной величине 100 г.</p>
+<p>Решение<strong>.</strong> Рассматривается случайная величина – ошибка
+взвешивания то есть разность между (ξ - а) между случайным значением
+веса мешка сахара и его нормативным значением а – математическим
+ожиданием.</p>
+<p><img src="media/image871.png" /></p>
+<p><img src="media/image872.png" /></p>
+<p><img src="media/image873.png" /></p>
+<p>Ответ: 0,383.</p>
+<p><strong>Контрольные вопросы</strong></p>
+<p>1. Сформулируйте определение вероятности события.</p>
+<p>2. Запишите классическую формулу вероятности.</p>
+<p>3. Сформулируйте теоремы сложения и умножения вероятностей.</p>
+<p>4.В каких случаях используют формулу Бернулли ?</p>
+<p>5. При каких условиях используют интегральную теорему Муавра-Лапласа
+?</p>
+<p>6. Дайте определение дискретной случайной величины.</p>
+<p>7. Как найти числовые характеристики дискретной случайной величины
+M(x), D(x), σ(x).</p>
+<p>8.Сформулируйте свойства числовых характеристик дискретной случайной
+величины: M(x), D(x).</p>
+<p>9. Сформулируйте свойства плотности распределения вероятности.</p>
+<p>10.Назовите основные числовые характеристики нормального закона
+распределения.</p>
+<p><strong>Тестовые задания</strong></p>
+<p>1.Укажите, чему равна вероятность достоверного события:</p>
+<p>а)1</p>
+<p>б) 0</p>
+<p>в) 0&lt;p&lt;1</p>
+<p>г)<img src="media/image874.png" /></p>
+<p>д) <img src="media/image875.png" />.</p>
+<p>2. Укажите, как называется событие, при котором наступление одного из
+них исключает наступление любого другого:</p>
+<p>а) независимыми событиями</p>
+<p>б) зависимыми событиями</p>
+<p>в) совместными событиями</p>
+<p>г) несовместными событиями</p>
+<p>д) равновозможными событиями.</p>
+<p>3. Найдите, чему равна вероятность выпадения четного числа очков, при
+бросании одной игральной кости:</p>
+<p>а) <img src="media/image876.png" /></p>
+<p>б) <img src="media/image877.png" /></p>
+<p>в) <img src="media/image878.png" /></p>
+<p>г) <img src="media/image879.png" /></p>
+<p>д) <img src="media/image880.png" />.</p>
+<p>4. Определите событие, состоящее в наступлении хотя бы одного из
+данных событий:</p>
+<p>а) сумма событий</p>
+<p>б) произведение событий</p>
+<p>в) разность событий</p>
+<p>г) перестановки событий</p>
+<p>д) случайные величины.</p>
+<p>5.В ящике 10 белых и 8 красных шаров. Вынимают один шарик. Какова
+вероятность того, что он красный:</p>
+<p>а) <img src="media/image881.png" /></p>
+<p>б) <img src="media/image882.png" /></p>
+<p>в) <img src="media/image883.png" /></p>
+<p>г) <img src="media/image884.png" /></p>
+<p>д) <img src="media/image885.png" />.</p>
+<p>6. Вычислите число сочетаний С<img
+src="media/image886.png" />:</p>
+<p>а) 24</p>
+<p>б) 12</p>
+<p>в) 2</p>
+<p>г) 6</p>
+<p>д)120.</p>
+<p>7.Предполагается, что 10% открывающихся новых малых предприятий
+прекращают свою деятельность в течение года. Какова вероятность того,
+что из двух вновь открывшихся предприятий оба прекратят свою
+деятельность:</p>
+<p>а) 0,01</p>
+<p>б) 0,81</p>
+<p>в) 0,2</p>
+<p>г) 0,18</p>
+<p>д) 0,09.</p>
+<p>8. Математическое ожидание отклонения Х-М(Х) случайной величины Х</p>
+<p>от ее математического ожидания М(Х) равно:</p>
+<p>а)1</p>
+<p>б) 0</p>
+<p>в) 0&lt;p&lt;1</p>
+<p>г)<img src="media/image887.png" /></p>
+<p>д) <img src="media/image888.png" />.</p>
+<p>9. Дисперсия дискретной случайной величины Х определяется
+формулой:</p>
+<p>а) <img src="media/image889.png" /></p>
+<p>б) <img src="media/image890.png" /></p>
+<p>в) <img src="media/image891.png" /></p>
+<p>г) М(х<sup>2</sup>)-[М(х)]<sup>2</sup></p>
+<p>д) <img src="media/image892.png" />.</p>
+<p>10. В магазин поступают изделия с трех разных заводов в равном
+количестве. Первый завод выпускает 90% изделий 1 сорта, второй – 60%,
+третий – 90%. Какова вероятность одному купленному изделию оказаться
+первого сорта:</p>
+<p>а) 0,9</p>
+<p>б) 0,8</p>
+<p>в) 0,7</p>
+<p>г)0,6</p>
+<p>д) 0,75.</p>
+<p>11. Произведено 8 опытов. Вероятность благоприятного исхода каждого
+опыта p=0,2. Вероятность 3 благоприятных исходов будете находить по
+формуле:</p>
+<p>а)<img src="media/image893.png" /></p>
+<p>б)<img src="media/image894.png" /></p>
+<p>в)<img src="media/image895.png" /></p>
+<p>г)<img src="media/image896.png" /></p>
+<p>д) <img src="media/image897.png" />.</p>
+<p>12. Заполните ряд распределения случайной величины:</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 16%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><h1 id="х">Х</h1></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><h1 id="р">Р</h1></td>
+<td>0,5</td>
+<td>0,25</td>
+<td>0,125</td>
+<td>0,0625</td>
+<td>?</td>
+</tr>
+</tbody>
+</table>
+<p>а) 0,0625</p>
+<p>б) 0,03125</p>
+<p>в) 0,0208</p>
+<p>г)0,125</p>
+<p>д) 0,375.</p>
+<p>13. Найти математическое ожидание дискретной случайной величины:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 23%" />
+<col style="width: 25%" />
+<col style="width: 29%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Х</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Р</td>
+<td>0,16</td>
+<td>0,48</td>
+<td>0,36</td>
+</tr>
+</tbody>
+</table>
+<p>а) 0,7</p>
+<p>б) 1,2</p>
+<p>в) -0,95</p>
+<p>г)2,4</p>
+<p>д) –1,3.</p>
+<p>14. Плотность распределения нормальной случайной величины имеет вид
+<img src="media/image898.png" />. Найти
+математическое ожидание и дисперсию:</p>
+<p>а) а=0; D=25</p>
+<p>б) а=0,5; D=0</p>
+<p>в) а=0; D=0,5</p>
+<p>г) а=0,25; D=0</p>
+<p>д) а=0,5; D=0,25.</p>
+<p>15. Для вычисления вероятности попадания значения случайной</p>
+<p>величины, распределенной нормально, в заданный интервал (<img
+src="media/image899.png" />)</p>
+<p>используют формулу:</p>
+<p>а) P(<img src="media/image900.png" />)=F(<img
+src="media/image901.png" />) – F(<img
+src="media/image902.png"
+style="width:0.16667in;height:0.15278in" />)</p>
+<p>б) P(<img src="media/image903.png" />)=<img
+src="media/image904.png" /></p>
+<p>в) P(<img src="media/image903.png" />)=Ф(<img
+src="media/image905.png" /></p>
+<p>г) P(<img src="media/image903.png" />)=<img
+src="media/image906.png" /></p>
+<p>д)P(<img src="media/image903.png" />)=Ф(<img
+src="media/image907.png" />.</p>
+<p><strong>Контрольные задания</strong></p>
+<p>Задание 1. Статистика запросов в банке такова: 10% -государственные
+органы, 20% - другие банки, остальные – физические лица. Вероятности
+того, что взятый кредит не будет возвращен составляют соответственно
+0,03, 0,07 и 0,2. Определить, какая доля кредитов в среднем не
+возвращается.</p>
+<p>Задание 2. Среди 10 проверяемых аудитором договоров семь оформлены
+неправильно. Найти вероятность того, что среди 3 договоров произвольно
+отобранных аудитором для проверки, окажутся неправильно оформленными
+ровно 3 договора.</p>
+<p>Задание 3. Главный экономист некоторой компании полагает, что
+вероятность роста стоимости акций компании в следующем году будет равна
+0,9, если экономика страны будет на подъеме; и эта же вероятность будет
+равна 0,2, если экономика страны не будет успешно развиваться.
+Вероятность экономического подъема в новом году равна 0,8. Оценить
+вероятность того, что акции компании поднимутся в цене в следующем
+году.</p>
+<p>Задание 4. Дан ряд распределения дискретной случайной величины</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 20%" />
+<col style="width: 17%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><h1 id="х-1">Х</h1></td>
+<td>-3</td>
+<td>-1</td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td><h1 id="р-1">Р</h1></td>
+<td>0,5</td>
+<td>0,2</td>
+<td>0,1</td>
+<td>0,2</td>
+</tr>
+</tbody>
+</table>
+<p>Найти М(х), D(x), σ(x).</p>
+<p>Задание 5. Вероятность того, что выписанный продавцом чек будет
+оплачен покупателем, равна 0,9. Продавец выписал 8 чеков. Найти наиболее
+вероятное число оплаченных чеков</p>
+<p>Задание 6. В магазин поступают изделия с трех разных заводов в равном
+количестве. Первый завод выпускает 80% изделий 1 сорта, второй – 60%,
+третий – 90%. Какова вероятность одному купленному изделию оказаться
+первого сорта.</p>
+<p>Задание 7. Длина куска обоев в рулоне - случайная величина,
+распределенная нормально с математическим ожиданием 18 м и
+среднеквадратическим отклонением 0,3м. Найти вероятность того, что длина
+куска в случайно выбранном рулоне обоев будет не меньше, чем 17,5 м.</p>
+<p>Задание 8. Покупатель приобрел пылесос и миксер. Вероятность того,
+что пылесос не выйдет из строя в течение гарантийного срока, равна 0,8 ,
+а для миксера она составляет 0,9. Найти вероятность того, что оба
+прибора выдержат гарантийный срок.</p>
+<p>Задание 9. Для продвижения своей продукции на рынок фирма
+раскладывает по почтовым ящикам рекламные листки. Прежний опыт
+показывает, что примерно в 1 случае из 1000 следует заказ. Найти
+вероятность того, что при размещении 10000 рекламных листков поступит
+хотя бы 1 заказ, среднее число поступивших заказов и дисперсию числа
+поступивших заказов.</p>
+<p>Задание 10. Товаровед отбирает случайным образом 8 фасовок товара.
+Вероятность того, что отдельная фасовка в этой партии не имеет дефекта –
+0,9. Найти наивероятнейшее число бездефектных фасовок среди 8 отобранных
+фасовок.</p></div>
+    <div class="section-content" id="sec-answers"><p><strong>Ответы на тестовые задания</strong></p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 15%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 15%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td colspan="6">1 Элементы линейной алгебры в экономике</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>а</td>
+<td>6</td>
+<td>а</td>
+<td>11</td>
+<td>д</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>г</td>
+<td>7</td>
+<td>б</td>
+<td>12</td>
+<td>б</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>д</td>
+<td>8</td>
+<td>а</td>
+<td>13</td>
+<td>а</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>г</td>
+<td>9</td>
+<td>в</td>
+<td>14</td>
+<td>б</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>г</td>
+<td>10</td>
+<td>в</td>
+<td>15</td>
+<td>в</td>
+</tr>
+<tr class="odd">
+<td colspan="6">2 Элементы аналитической геометрии</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>г</td>
+<td>6</td>
+<td>б</td>
+<td>11</td>
+<td>д</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>в</td>
+<td>7</td>
+<td>б</td>
+<td>12</td>
+<td>б</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>д</td>
+<td>8</td>
+<td>а</td>
+<td>13</td>
+<td>а</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>д</td>
+<td>9</td>
+<td>в</td>
+<td>14</td>
+<td>в</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>б</td>
+<td>10</td>
+<td>д</td>
+<td>15</td>
+<td>а</td>
+</tr>
+<tr class="odd">
+<td colspan="6">3 Функции одной переменной</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>д</td>
+<td>6</td>
+<td>в</td>
+<td>11</td>
+<td>г</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>г</td>
+<td>7</td>
+<td>а</td>
+<td>12</td>
+<td>а</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>в</td>
+<td>8</td>
+<td>д</td>
+<td>13</td>
+<td>в</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>а</td>
+<td>9</td>
+<td>б</td>
+<td>14</td>
+<td>а</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>г</td>
+<td>10</td>
+<td>д</td>
+<td>15</td>
+<td>д</td>
+</tr>
+<tr class="odd">
+<td colspan="6">4 Функции нескольких переменных</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>б</td>
+<td>6</td>
+<td>г</td>
+<td>11</td>
+<td>г</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>а</td>
+<td>7</td>
+<td>б</td>
+<td>12</td>
+<td>б</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>г</td>
+<td>8</td>
+<td>а</td>
+<td>13</td>
+<td>в</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>г</td>
+<td>9</td>
+<td>б</td>
+<td>14</td>
+<td>д</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>г</td>
+<td>10</td>
+<td>а</td>
+<td>15</td>
+<td>д</td>
+</tr>
+<tr class="odd">
+<td colspan="6">5 Элементы теории вероятностей</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>а</td>
+<td>6</td>
+<td>г</td>
+<td>11</td>
+<td>а</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>в</td>
+<td>7</td>
+<td>а</td>
+<td>12</td>
+<td>а</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>а</td>
+<td>8</td>
+<td>б</td>
+<td>13</td>
+<td>б</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>а</td>
+<td>9</td>
+<td>г</td>
+<td>14</td>
+<td>в</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>а</td>
+<td>10</td>
+<td>б</td>
+<td>15</td>
+<td>в</td>
+</tr>
+</tbody>
+</table>
+<p>Список используемой литературы</p>
+<p>1. Кремер, Н.Ш. Высшая математика для экономистов. Учебник / Н.Ш.
+Кремер и др. - М.: Юнити, 2017. - 448 c.</p>
+<p>2.Красс, М.С. Математика в экономике. Базовый курс: учебник для
+бакалавров / М.С. Красс. – М.: Издательство Юрайт, 2014. – 471 с. –
+Серия: бакалавр. Базовый курс.</p>
+<p>3.Кремер, Н.Ш. Теория вероятностей и математическая статистика:
+Учебник / Н.Ш. Кремер. - М.: Юнити, 2016. - 240 c.</p>
+<p>4.Малыхин, В.И. Математика в экономике: учеб. пособие / В.И. Малыхин.
+- М.: ИНФРА-М, 2015. – 352 с.</p>
+<p>5.Солодовников, А.С. Математика в экономике: учебник для вузов / А.С.
+Солодовников, В.А.Бабайцев, А.В.Браилов. М.: Финансы и статистика, 2015.
+- 376 с.</p>
+<p>6.Такабаев М.К. Математика для экономистов в примерах и задачах:
+учеб. пособие / М.К. Такабаев. Алматы: Экономика, 2013. - 134 с.</p>
+<p>7.Казешев А.К. Математика для экономистов: учеб. пособие / А.К.
+Казешев, С.А. Нурпеисов. Алматы.: Экономика, 2015. - 448 с.</p>
+<p>8.Чупрынов, Б.П. Математика в экономике: математические методы и
+модели: Учебник для бакалавров / М.С. Красс, Б.П. Чупрынов; Под ред.
+М.С. Красс. - М.: Юрайт, 2013. - 541 c.</p>
+<p>9. Геворкян, П.С. Высшая математика для экономистов: Учебное пособие
+/ П.С. Геворкян. - М.: Экономика, 2017. - 351 c.</p>
+<p>10. Бобрик, Г.И. Высшая математика для экономистов: сб. задач / Г.И.
+Бобрик, Р.К. Гринцевичюс, В.И. Матвеев и др. - М.: Инфра-М, 2018. - 158
+c.</p>
+<p>11.Сотников, В.Н. Высшая математика для экономистов: Учебник для
+бакалавров / А.М. Попов, В.Н. Сотников; Под ред. проф. А.М. Попов. - М.:
+Юрайт, 2012. - 564 c.</p>
+<p>12. Лобкова, Н.И. Высшая математика для экономистов и менеджеров:
+Учебное пособие / Н.И. Лобкова, Ю.Д. Максимов, Ю.А. Хватов. - СПб.:
+Лань, 2018. - 520 c.</p>
+<p>13.Клюшин, В.Л. Высшая математика для экономистов: Учебник для
+бакалавров / В.Л. Клюшин. - М.: Юрайт, 2013. - 447 c.</p>
+<p>14. Кастрица, О.А. Высшая математика для экономистов: Учебное пособие
+/ О.А. Кастрица. - М.: Инфра-М, 2018. - 104 c.</p>
+<p>15. Колесов, В.В. Высшая математика: мини-справочник для экономистов
+/ В.В. Колесов. - РнД: Феникс, 2014. - 125 c.</p>
+<p>16.Гмурман, В.Е. Теория вероятностей и математическая статистика /
+В.Е. Гмурман. - М.: Высшая школа, 2014. – 356 с.</p>
+<p>17. Гмурман, В.Е. Руководство к решению задач по теории вероятностей
+и</p>
+<p>математической статистике: Учеб. пособие / В.Е. Гмурман. - М.: Высшая
+школа, 2014. – 400 с.</p>
+<p>18. Чудесенко, В.Ф. Сборник заданий по специальным курсам высшей</p>
+<p>математики (типовые расчеты): Учеб. пособие / В.Ф. Чудесенко. – М.:
+Высш.</p>
+<p>школа, 2018. – 112 с.</p>
+<p>19. Шнейдер, В.Е. Краткий курс высшей математики: учебник / В.Е.
+Шнейдер,</p>
+<p>А.И. Слуцкий, А.С. Шумов. - М.: Высшая школа, 2016. – 240 с.</p>
+<p>20. Данко, П.Е. Высшая математика в упражнениях и задачах. В 2-х ч.
+Ч. 2: учеб. пособие / П.Е. Данко, А.Г. Попов, Т.Я. Кожевникова. - М.:
+Высшая школа, 2017. – 304 с.</p>
+</div>
+  </main>
+  <script>
+    // Navigation
+    const sections = {};
+    document.querySelectorAll('.section-content').forEach(s => sections[s.id] = s);
+    let currentSection = 'sec-cover';
+    let fontSize = 16;
+    let theme = 'light';
+    const themes = ['light', 'sepia', 'dark'];
+
+    function showSection(sid) {
+      const fullId = 'sec-' + sid;
+      if (!sections[fullId]) return;
+      Object.values(sections).forEach(s => s.classList.remove('active'));
+      sections[fullId].classList.add('active');
+      currentSection = fullId;
+      document.querySelectorAll('.nav-link').forEach(l => {
+        l.classList.toggle('active', l.dataset.section === sid);
+      });
+      const link = document.querySelector('.nav-link[data-section="' + sid + '"]:not(.sub-link)');
+      document.getElementById('breadcrumb').textContent = link ? link.textContent.trim() : '';
+      window.scrollTo(0, 0);
+      try { localStorage.setItem('current-section', sid); } catch(e) {}
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const sid = link.dataset.section;
+        showSection(sid);
+        const li = link.closest('li.has-sub');
+        if (li) li.classList.toggle('open');
+        link.scrollIntoView({block: 'nearest'});
+        if (window.innerWidth < 768) document.getElementById('sidebar').classList.remove('open');
+      });
+    });
+
+    try {
+      const saved = localStorage.getItem('current-section');
+      if (saved) {
+        showSection(saved);
+        const link = document.querySelector('.nav-link[data-section="' + saved + '"]:not(.sub-link)');
+        if (link) { const li = link.closest('li.has-sub'); if (li) li.classList.add('open'); }
+      }
+    } catch(e) {}
+
+    function changeFontSize(delta) {
+      fontSize = Math.max(12, Math.min(24, fontSize + delta));
+      document.getElementById('main').style.fontSize = fontSize + 'px';
+    }
+
+    function cycleTheme() {
+      const idx = themes.indexOf(theme);
+      theme = themes[(idx + 1) % themes.length];
+      document.body.className = theme === 'light' ? '' : theme;
+      try { localStorage.setItem('theme', theme); } catch(e) {}
+    }
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved && saved !== 'light') { theme = saved; document.body.className = theme; }
+    } catch(e) {}
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      if (q.length < 2) { searchResults.classList.remove('visible'); return; }
+      const results = [];
+      document.querySelectorAll('.section-content').forEach(sec => {
+        const secId = sec.id.replace('sec-', '');
+        const text = sec.textContent;
+        let idx = 0;
+        while ((idx = text.toLowerCase().indexOf(q.toLowerCase(), idx)) !== -1 && results.length < 20) {
+          const snippet = text.substring(Math.max(0, idx - 40), idx + 80).replace(/\n/g, ' ');
+          const navLink = document.querySelector('.nav-link[data-section="' + secId + '"]:not(.sub-link)');
+          results.push({ secId, snippet, sectionTitle: navLink ? navLink.textContent.trim() : secId });
+          idx += q.length + 20;
+        }
+      });
+      if (results.length === 0) {
+        searchResults.innerHTML = '<div style="padding:12px;color:#999;font-family:sans-serif">Ничего не найдено</div>';
+      } else {
+        searchResults.innerHTML = results.map(r => {
+          const hl = r.snippet.replace(new RegExp(q, 'gi'), m => '<mark>' + m + '</mark>');
+          return '<div class="search-result-item" onclick="showSection(\'' + r.secId + '\'); searchResults.classList.remove(\'visible\'); searchInput.value=\'\';">'
+            + '<div class="result-section">' + r.sectionTitle + '</div>'
+            + '<div>...' + hl + '...</div></div>';
+        }).join('');
+      }
+      searchResults.classList.add('visible');
+    });
+
+    document.addEventListener('click', e => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.remove('visible');
+      }
+    });
+</script>
+</body>
+</html>
